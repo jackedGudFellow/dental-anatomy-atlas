@@ -1,0 +1,152 @@
+import type { QuizQuestion } from "@/types/anatomy";
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: "q_foramen_ovale",
+    prompt: "Click the cranial base foramen through which the Mandibular Nerve (CN V3) exits the skull.",
+    hint: "Look at the greater wing of the sphenoid bone in the cranial base or infratemporal view.",
+    targetType: "landmark",
+    acceptedIds: ["pin_foramen_ovale"],
+    explanation:
+      "Foramen ovale in the greater wing of the sphenoid transmits CN V3 (Mandibular nerve), carrying ALL motor fibers to the muscles of mastication and sensory fibers to mandibular teeth.",
+    category: "Osteology",
+    recommendedPreset: "inferior",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 1 },
+      face_jaws: { visible: true, opacity: 0.35 },
+      nerves: { visible: true, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_fdi_26",
+    prompt: "Identify and click the Maxillary Left First Molar (FDI #26 / Universal #14).",
+    hint: "Upper left quadrant (patient's left = viewer's right), 6th tooth from the midline.",
+    targetType: "mesh",
+    acceptedIds: ["tooth_26"],
+    explanation:
+      "FDI 26 (Universal #14) is the Maxillary Left First Molar—trifurcated (MB, DB, Palatal roots), bears the cusp of Carabelli, and its MB root is innervated by the MSA nerve in ~28% of patients.",
+    category: "Dentition",
+    recommendedPreset: "intraoral",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.3 },
+      face_jaws: { visible: true, opacity: 0.35 },
+      dentition: { visible: true, opacity: 1 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_ian_nerve",
+    prompt: "Click the nerve branch that enters the mandibular foramen to innervate all mandibular teeth.",
+    hint: "Look inside the translucent mandible (X-Ray bone mode helps!) for the major nerve traversing the mandibular canal.",
+    targetType: "mesh",
+    acceptedIds: ["inferior_alveolar_nerve_l", "inferior_alveolar_nerve_r"],
+    explanation:
+      "The Inferior Alveolar Nerve (CN V3 posterior division) enters the mandibular foramen guarded by the lingula, forms the inferior dental plexus, and terminates as the mental and incisive nerves.",
+    category: "Innervation",
+    recommendedPreset: "lateral_left",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.25 },
+      face_jaws: { visible: true, opacity: 0.25 },
+      dentition: { visible: true, opacity: 0.85 },
+      nerves: { visible: true, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_lateral_pterygoid",
+    prompt: "Click the muscle of mastication primarily responsible for protruding and depressing (opening) the mandible.",
+    hint: "It inserts into the pterygoid fovea of the mandibular condyle and the TMJ articular disc.",
+    targetType: "mesh",
+    acceptedIds: [
+      "lateral_pterygoid_inf_l",
+      "lateral_pterygoid_inf_r",
+      "lateral_pterygoid_sup_l",
+      "lateral_pterygoid_sup_r",
+    ],
+    explanation:
+      "The Lateral Pterygoid (especially its inferior head) is the ONLY muscle of mastication that opens (depresses) and protrudes the jaw; unilateral contraction shifts the jaw to the opposite side.",
+    category: "Musculature",
+    recommendedPreset: "infratemporal",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.45 },
+      face_jaws: { visible: true, opacity: 0.35 },
+      dentition: { visible: true, opacity: 0.8 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: true, opacity: 1 },
+    },
+  },
+  {
+    id: "q_mental_foramen",
+    prompt: "Click the mandibular foramen located apical to the 2nd premolar where the mental nerve exits.",
+    hint: "Check the anterolateral surface of the mandibular body.",
+    targetType: "landmark",
+    acceptedIds: ["pin_mental_foramen"],
+    explanation:
+      "The Mental Foramen transmits the mental nerve and vessels to the chin, lower lip, and anterior facial gingiva—the target site for Mental and Incisive Nerve Blocks.",
+    category: "Anesthesia",
+    recommendedPreset: "anterior",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.8 },
+      face_jaws: { visible: true, opacity: 1 },
+      dentition: { visible: true, opacity: 1 },
+      nerves: { visible: true, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_sphenoid",
+    prompt: "Click the unpaired butterfly-shaped keystone bone of the cranial base that contains both foramen rotundum and foramen ovale.",
+    hint: "Sits centrally in the cranial base behind the maxilla and ethmoid.",
+    targetType: "mesh",
+    acceptedIds: ["sphenoid_bone"],
+    explanation:
+      "The Sphenoid Bone articulates with all other cranial bones, anchors the pterygoid muscles via its pterygoid plates, and transmits CN II, III, IV, V1, V2, V3, and VI.",
+    category: "Osteology",
+    recommendedPreset: "lateral_right",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 1 },
+      face_jaws: { visible: true, opacity: 0.4 },
+      dentition: { visible: true, opacity: 0.6 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_mandibular_1st_molar",
+    prompt: "Identify the Mandibular Right First Molar (FDI #46 / Universal #30) — the keystone of Angle's occlusion.",
+    hint: "Lower right quadrant (viewer's left), large 5-cusp bifurcated molar.",
+    targetType: "mesh",
+    acceptedIds: ["tooth_46"],
+    explanation:
+      "FDI 46 (Universal #30) is the Mandibular Right First Molar: largest mandibular tooth, 5 cusps, 2 roots (mesial & distal), usually 3–4 canals.",
+    category: "Dentition",
+    recommendedPreset: "anterior",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.25 },
+      face_jaws: { visible: true, opacity: 0.35 },
+      dentition: { visible: true, opacity: 1 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: false, opacity: 0.5 },
+    },
+  },
+  {
+    id: "q_mylohyoid",
+    prompt: "Click the suprahyoid muscle that forms the muscular floor of the mouth and separates the sublingual from the submandibular space.",
+    hint: "Attaches along the medial surface of the mandible (mylohyoid line) to the hyoid bone.",
+    targetType: "mesh",
+    acceptedIds: ["mylohyoid_l", "mylohyoid_r"],
+    explanation:
+      "The Mylohyoid muscle (innervated by the nerve to mylohyoid, CN V3) forms the oral diaphragm; mandibular 2nd/3rd molar apices lie below its attachment, directing abscesses into the submandibular space.",
+    category: "Musculature",
+    recommendedPreset: "inferior",
+    recommendedLayers: {
+      cranium: { visible: true, opacity: 0.3 },
+      face_jaws: { visible: true, opacity: 0.5 },
+      dentition: { visible: true, opacity: 0.8 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: true, opacity: 1 },
+    },
+  },
+];

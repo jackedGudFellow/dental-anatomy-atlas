@@ -1,0 +1,1655 @@
+{
+  "source": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D (DBCLS)",
+  "originBlender": [
+    0.0,
+    -0.02500000037252903,
+    1.5750000476837158
+  ],
+  "scaleFactor": 10.0,
+  "modules": {
+    "cranium": {
+      "file": "/models/cranium.glb",
+      "nodeCount": 10,
+      "sizeKB": 145.5
+    },
+    "face_jaws": {
+      "file": "/models/face_jaws.glb",
+      "nodeCount": 14,
+      "sizeKB": 91.8
+    },
+    "dentition": {
+      "file": "/models/dentition.glb",
+      "nodeCount": 34,
+      "sizeKB": 271.1
+    },
+    "tmj": {
+      "file": "/models/tmj.glb",
+      "nodeCount": 10,
+      "sizeKB": 25.5
+    },
+    "nerves": {
+      "file": "/models/nerves.glb",
+      "nodeCount": 34,
+      "sizeKB": 314.6
+    },
+    "muscles": {
+      "file": "/models/muscles.glb",
+      "nodeCount": 53,
+      "sizeKB": 286.2
+    }
+  },
+  "nodes": {
+    "frontal_bone": {
+      "module": "cranium",
+      "sourceName": "Frontal bone",
+      "center": [
+        -0.0,
+        0.709,
+        0.2755
+      ],
+      "triangles": 4509
+    },
+    "sphenoid_bone": {
+      "module": "cranium",
+      "sourceName": "Sphenoid bone",
+      "center": [
+        -0.0,
+        0.1027,
+        0.0385
+      ],
+      "triangles": 4500
+    },
+    "ethmoid_bone": {
+      "module": "cranium",
+      "sourceName": "Ethmoid bone",
+      "center": [
+        -0.0,
+        0.1059,
+        0.2868
+      ],
+      "triangles": 3775
+    },
+    "occipital_bone": {
+      "module": "cranium",
+      "sourceName": "Occipital bone",
+      "center": [
+        -0.0001,
+        0.2794,
+        -0.7047
+      ],
+      "triangles": 4520
+    },
+    "parietal_bone_l": {
+      "module": "cranium",
+      "sourceName": "Parietal bone.l",
+      "center": [
+        0.3343,
+        0.7257,
+        -0.539
+      ],
+      "triangles": 4500
+    },
+    "parietal_bone_r": {
+      "module": "cranium",
+      "sourceName": "Parietal bone.r",
+      "center": [
+        -0.3439,
+        0.7263,
+        -0.5558
+      ],
+      "triangles": 4530
+    },
+    "temporal_bone_l": {
+      "module": "cranium",
+      "sourceName": "Temporal bone.l",
+      "center": [
+        0.41,
+        0.1095,
+        -0.2828
+      ],
+      "triangles": 4500
+    },
+    "temporal_bone_r": {
+      "module": "cranium",
+      "sourceName": "Temporal bone.r",
+      "center": [
+        -0.41,
+        0.1095,
+        -0.2828
+      ],
+      "triangles": 4500
+    },
+    "frontal_sinus": {
+      "module": "cranium",
+      "sourceName": "Sinus of frontal bone",
+      "center": [
+        -0.0,
+        0.42,
+        0.5525
+      ],
+      "triangles": 752
+    },
+    "sphenoid_sinus": {
+      "module": "cranium",
+      "sourceName": "Sinus of sphenoid bone",
+      "center": [
+        -0.0,
+        0.1914,
+        0.0591
+      ],
+      "triangles": 384
+    },
+    "mandible": {
+      "module": "face_jaws",
+      "sourceName": "Mandible",
+      "center": [
+        0.0,
+        -0.3753,
+        0.1778
+      ],
+      "triangles": 4500
+    },
+    "vomer": {
+      "module": "face_jaws",
+      "sourceName": "Vomer",
+      "center": [
+        0.0,
+        -0.0612,
+        0.2653
+      ],
+      "triangles": 946
+    },
+    "maxilla_l": {
+      "module": "face_jaws",
+      "sourceName": "Maxilla.l",
+      "center": [
+        0.2291,
+        -0.0367,
+        0.4197
+      ],
+      "triangles": 4500
+    },
+    "maxilla_r": {
+      "module": "face_jaws",
+      "sourceName": "Maxilla.r",
+      "center": [
+        -0.2291,
+        -0.0367,
+        0.4197
+      ],
+      "triangles": 4500
+    },
+    "zygomatic_bone_l": {
+      "module": "face_jaws",
+      "sourceName": "Zygomatic bone.l",
+      "center": [
+        0.4697,
+        0.0609,
+        0.2719
+      ],
+      "triangles": 1328
+    },
+    "zygomatic_bone_r": {
+      "module": "face_jaws",
+      "sourceName": "Zygomatic bone.r",
+      "center": [
+        -0.4697,
+        0.0609,
+        0.2719
+      ],
+      "triangles": 1328
+    },
+    "nasal_bone_l": {
+      "module": "face_jaws",
+      "sourceName": "Nasal bone.l",
+      "center": [
+        0.042,
+        0.1439,
+        0.648
+      ],
+      "triangles": 292
+    },
+    "nasal_bone_r": {
+      "module": "face_jaws",
+      "sourceName": "Nasal bone.r",
+      "center": [
+        -0.042,
+        0.1439,
+        0.648
+      ],
+      "triangles": 292
+    },
+    "lacrimal_bone_l": {
+      "module": "face_jaws",
+      "sourceName": "Lacrimal bone.l",
+      "center": [
+        0.1179,
+        0.1067,
+        0.4387
+      ],
+      "triangles": 588
+    },
+    "lacrimal_bone_r": {
+      "module": "face_jaws",
+      "sourceName": "Lacrimal bone.r",
+      "center": [
+        -0.1179,
+        0.1067,
+        0.4387
+      ],
+      "triangles": 588
+    },
+    "palatine_bone_l": {
+      "module": "face_jaws",
+      "sourceName": "Palatine bone.l",
+      "center": [
+        0.1391,
+        -0.1095,
+        0.1739
+      ],
+      "triangles": 1460
+    },
+    "palatine_bone_r": {
+      "module": "face_jaws",
+      "sourceName": "Palatine bone.r",
+      "center": [
+        -0.1391,
+        -0.1095,
+        0.1739
+      ],
+      "triangles": 1460
+    },
+    "inferior_nasal_concha_l": {
+      "module": "face_jaws",
+      "sourceName": "Inferior nasal concha bone.l",
+      "center": [
+        0.0965,
+        -0.1164,
+        0.3311
+      ],
+      "triangles": 476
+    },
+    "inferior_nasal_concha_r": {
+      "module": "face_jaws",
+      "sourceName": "Inferior nasal concha bone.r",
+      "center": [
+        -0.0965,
+        -0.1164,
+        0.3311
+      ],
+      "triangles": 476
+    },
+    "tooth_11": {
+      "module": "dentition",
+      "sourceName": "Upper medial incisor.r",
+      "center": [
+        -0.0445,
+        -0.3583,
+        0.6191
+      ],
+      "triangles": 1368
+    },
+    "tooth_12": {
+      "module": "dentition",
+      "sourceName": "Upper lateral incisor.r",
+      "center": [
+        -0.1119,
+        -0.3531,
+        0.5963
+      ],
+      "triangles": 1412
+    },
+    "tooth_13": {
+      "module": "dentition",
+      "sourceName": "Upper canine.r",
+      "center": [
+        -0.1708,
+        -0.3259,
+        0.5641
+      ],
+      "triangles": 1434
+    },
+    "tooth_14": {
+      "module": "dentition",
+      "sourceName": "Upper first premolar.r",
+      "center": [
+        -0.2006,
+        -0.3242,
+        0.4884
+      ],
+      "triangles": 1651
+    },
+    "tooth_15": {
+      "module": "dentition",
+      "sourceName": "Upper second premolar.r",
+      "center": [
+        -0.2308,
+        -0.3266,
+        0.4285
+      ],
+      "triangles": 1511
+    },
+    "tooth_16": {
+      "module": "dentition",
+      "sourceName": "Upper first molar tooth.r",
+      "center": [
+        -0.2416,
+        -0.3131,
+        0.3414
+      ],
+      "triangles": 2168
+    },
+    "tooth_17": {
+      "module": "dentition",
+      "sourceName": "Upper second molar tooth.r",
+      "center": [
+        -0.2368,
+        -0.2875,
+        0.2568
+      ],
+      "triangles": 1843
+    },
+    "tooth_21": {
+      "module": "dentition",
+      "sourceName": "Upper medial incisor.l",
+      "center": [
+        0.0445,
+        -0.3583,
+        0.6191
+      ],
+      "triangles": 1368
+    },
+    "tooth_22": {
+      "module": "dentition",
+      "sourceName": "Upper lateral incisor.l",
+      "center": [
+        0.1119,
+        -0.3531,
+        0.5963
+      ],
+      "triangles": 1412
+    },
+    "tooth_23": {
+      "module": "dentition",
+      "sourceName": "Upper canine.l",
+      "center": [
+        0.1708,
+        -0.3259,
+        0.5641
+      ],
+      "triangles": 1434
+    },
+    "tooth_24": {
+      "module": "dentition",
+      "sourceName": "Upper first premolar.l",
+      "center": [
+        0.2006,
+        -0.3242,
+        0.4884
+      ],
+      "triangles": 1651
+    },
+    "tooth_25": {
+      "module": "dentition",
+      "sourceName": "Upper second premolar.l",
+      "center": [
+        0.2308,
+        -0.3266,
+        0.4285
+      ],
+      "triangles": 1511
+    },
+    "tooth_26": {
+      "module": "dentition",
+      "sourceName": "Upper first molar tooth.l",
+      "center": [
+        0.2416,
+        -0.3131,
+        0.3414
+      ],
+      "triangles": 2168
+    },
+    "tooth_27": {
+      "module": "dentition",
+      "sourceName": "Upper second molar tooth.l",
+      "center": [
+        0.2368,
+        -0.2875,
+        0.2568
+      ],
+      "triangles": 1843
+    },
+    "tooth_31": {
+      "module": "dentition",
+      "sourceName": "Lower medial incisor.l",
+      "center": [
+        0.0322,
+        -0.5995,
+        0.5461
+      ],
+      "triangles": 984
+    },
+    "tooth_32": {
+      "module": "dentition",
+      "sourceName": "Lower lateral incisor.l",
+      "center": [
+        0.0806,
+        -0.5984,
+        0.5457
+      ],
+      "triangles": 1033
+    },
+    "tooth_33": {
+      "module": "dentition",
+      "sourceName": "Lower canine.l",
+      "center": [
+        0.1285,
+        -0.6026,
+        0.5131
+      ],
+      "triangles": 1276
+    },
+    "tooth_34": {
+      "module": "dentition",
+      "sourceName": "Lower first premolar.l",
+      "center": [
+        0.1687,
+        -0.5753,
+        0.4586
+      ],
+      "triangles": 1207
+    },
+    "tooth_35": {
+      "module": "dentition",
+      "sourceName": "Lower second premolar.l",
+      "center": [
+        0.1993,
+        -0.566,
+        0.3956
+      ],
+      "triangles": 1180
+    },
+    "tooth_36": {
+      "module": "dentition",
+      "sourceName": "Lower first molar tooth.l",
+      "center": [
+        0.228,
+        -0.5195,
+        0.3229
+      ],
+      "triangles": 4475
+    },
+    "tooth_37": {
+      "module": "dentition",
+      "sourceName": "Lower second molar tooth.l",
+      "center": [
+        0.2623,
+        -0.4728,
+        0.207
+      ],
+      "triangles": 1655
+    },
+    "tooth_41": {
+      "module": "dentition",
+      "sourceName": "Lower medial incisor.r",
+      "center": [
+        -0.0322,
+        -0.5995,
+        0.5461
+      ],
+      "triangles": 984
+    },
+    "tooth_42": {
+      "module": "dentition",
+      "sourceName": "Lower lateral incisor.r",
+      "center": [
+        -0.0806,
+        -0.5984,
+        0.5457
+      ],
+      "triangles": 1033
+    },
+    "tooth_43": {
+      "module": "dentition",
+      "sourceName": "Lower canine.r",
+      "center": [
+        -0.1285,
+        -0.6026,
+        0.5131
+      ],
+      "triangles": 1276
+    },
+    "tooth_44": {
+      "module": "dentition",
+      "sourceName": "Lower first premolar.r",
+      "center": [
+        -0.1687,
+        -0.5753,
+        0.4586
+      ],
+      "triangles": 1207
+    },
+    "tooth_45": {
+      "module": "dentition",
+      "sourceName": "Lower second premolar.r",
+      "center": [
+        -0.1993,
+        -0.566,
+        0.3956
+      ],
+      "triangles": 1180
+    },
+    "tooth_46": {
+      "module": "dentition",
+      "sourceName": "Lower first molar tooth.r",
+      "center": [
+        -0.228,
+        -0.5195,
+        0.3229
+      ],
+      "triangles": 4475
+    },
+    "tooth_47": {
+      "module": "dentition",
+      "sourceName": "Lower second molar tooth.r",
+      "center": [
+        -0.2623,
+        -0.4728,
+        0.207
+      ],
+      "triangles": 1655
+    },
+    "gingiva_maxillary": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        0.0,
+        -0.3469,
+        0.3707
+      ],
+      "triangles": 2371
+    },
+    "gingiva_mandibular": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        0.0,
+        -0.5273,
+        0.3358
+      ],
+      "triangles": 1694
+    },
+    "tooth_18": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        -0.2324,
+        -0.2639,
+        0.179
+      ],
+      "triangles": 1843
+    },
+    "tooth_28": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        0.2324,
+        -0.2639,
+        0.179
+      ],
+      "triangles": 1843
+    },
+    "tooth_38": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        0.2938,
+        -0.4299,
+        0.1003
+      ],
+      "triangles": 1655
+    },
+    "tooth_48": {
+      "module": "dentition",
+      "sourceName": "Derived from Z-Anatomy",
+      "center": [
+        -0.2938,
+        -0.4299,
+        0.1003
+      ],
+      "triangles": 1655
+    },
+    "tmj_capsule_l": {
+      "module": "tmj",
+      "sourceName": "Articular capsule of temporomandibular joint.l",
+      "center": [
+        0.4609,
+        -0.0169,
+        -0.1669
+      ],
+      "triangles": 100
+    },
+    "tmj_capsule_r": {
+      "module": "tmj",
+      "sourceName": "Articular capsule of temporomandibular joint.r",
+      "center": [
+        -0.4609,
+        -0.0169,
+        -0.1669
+      ],
+      "triangles": 100
+    },
+    "tmj_disc_l": {
+      "module": "tmj",
+      "sourceName": "Articular disc of temporomandibular joint.l",
+      "center": [
+        0.4476,
+        -0.0015,
+        -0.1704
+      ],
+      "triangles": 274
+    },
+    "tmj_disc_r": {
+      "module": "tmj",
+      "sourceName": "Articular disc of temporomandibular joint.r",
+      "center": [
+        -0.4476,
+        -0.0015,
+        -0.1704
+      ],
+      "triangles": 274
+    },
+    "tmj_lateral_ligament_l": {
+      "module": "tmj",
+      "sourceName": "Lateral temporomandibular ligament.l",
+      "center": [
+        -0.5321,
+        -0.0674,
+        -0.113
+      ],
+      "triangles": 12
+    },
+    "tmj_lateral_ligament_r": {
+      "module": "tmj",
+      "sourceName": "Lateral temporomandibular ligament.r",
+      "center": [
+        0.5321,
+        -0.0674,
+        -0.113
+      ],
+      "triangles": 12
+    },
+    "sphenomandibular_ligament_l": {
+      "module": "tmj",
+      "sourceName": "Sphenomandibular ligament.l",
+      "center": [
+        0.3693,
+        -0.1833,
+        -0.0966
+      ],
+      "triangles": 13
+    },
+    "sphenomandibular_ligament_r": {
+      "module": "tmj",
+      "sourceName": "Sphenomandibular ligament.r",
+      "center": [
+        -0.3693,
+        -0.1833,
+        -0.0966
+      ],
+      "triangles": 13
+    },
+    "stylomandibular_ligament_l": {
+      "module": "tmj",
+      "sourceName": "Stylomandibular ligament.l",
+      "center": [
+        0.3879,
+        -0.3197,
+        -0.1975
+      ],
+      "triangles": 5
+    },
+    "stylomandibular_ligament_r": {
+      "module": "tmj",
+      "sourceName": "Stylomandibular ligament.r",
+      "center": [
+        -0.3879,
+        -0.3197,
+        -0.1975
+      ],
+      "triangles": 5
+    },
+    "trigeminal_trunk_l": {
+      "module": "nerves",
+      "sourceName": "Trigeminal nerve (V).l",
+      "center": [
+        0.1391,
+        0.1338,
+        -0.2576
+      ],
+      "triangles": 512
+    },
+    "trigeminal_trunk_r": {
+      "module": "nerves",
+      "sourceName": "Trigeminal nerve (V).r",
+      "center": [
+        -0.1391,
+        0.1338,
+        -0.2576
+      ],
+      "triangles": 512
+    },
+    "trigeminal_sensory_root_l": {
+      "module": "nerves",
+      "sourceName": "Sensory root of trigeminal nerve.l",
+      "center": [
+        0.0456,
+        0.0131,
+        -0.4594
+      ],
+      "triangles": 352
+    },
+    "trigeminal_sensory_root_r": {
+      "module": "nerves",
+      "sourceName": "Sensory root of trigeminal nerve.r",
+      "center": [
+        -0.0456,
+        0.0131,
+        -0.4594
+      ],
+      "triangles": 352
+    },
+    "trigeminal_motor_root_l": {
+      "module": "nerves",
+      "sourceName": "Motor root of trigeminal nerve.l",
+      "center": [
+        0.0773,
+        0.1434,
+        -0.3584
+      ],
+      "triangles": 128
+    },
+    "trigeminal_motor_root_r": {
+      "module": "nerves",
+      "sourceName": "Motor root of trigeminal nerve.r",
+      "center": [
+        -0.0773,
+        0.1434,
+        -0.3584
+      ],
+      "triangles": 128
+    },
+    "ophthalmic_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Ophthalmic nerve.l",
+      "center": [
+        0.2442,
+        0.4004,
+        0.1997
+      ],
+      "triangles": 1460
+    },
+    "ophthalmic_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Ophthalmic nerve.r",
+      "center": [
+        -0.2442,
+        0.4004,
+        0.1997
+      ],
+      "triangles": 1460
+    },
+    "maxillary_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Maxillary nerve.l",
+      "center": [
+        0.2202,
+        -0.0301,
+        0.156
+      ],
+      "triangles": 1700
+    },
+    "maxillary_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Maxillary nerve.r",
+      "center": [
+        -0.2202,
+        -0.0301,
+        0.156
+      ],
+      "triangles": 1700
+    },
+    "mandibular_ant_div_l": {
+      "module": "nerves",
+      "sourceName": "Anterior division of mandibular nerve.l",
+      "center": [
+        0.2638,
+        -0.0454,
+        -0.065
+      ],
+      "triangles": 136
+    },
+    "mandibular_ant_div_r": {
+      "module": "nerves",
+      "sourceName": "Anterior division of mandibular nerve.r",
+      "center": [
+        -0.2638,
+        -0.0454,
+        -0.065
+      ],
+      "triangles": 136
+    },
+    "mandibular_post_div_l": {
+      "module": "nerves",
+      "sourceName": "Posterior division of mandibular nerve.l",
+      "center": [
+        0.2958,
+        -0.1374,
+        -0.0768
+      ],
+      "triangles": 196
+    },
+    "mandibular_post_div_r": {
+      "module": "nerves",
+      "sourceName": "Posterior division of mandibular nerve.r",
+      "center": [
+        -0.2958,
+        -0.1374,
+        -0.0768
+      ],
+      "triangles": 196
+    },
+    "inferior_alveolar_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Inferior alveolar nerve.l",
+      "center": [
+        0.1945,
+        -0.5158,
+        0.2681
+      ],
+      "triangles": 3672
+    },
+    "inferior_alveolar_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Inferior alveolar nerve.r",
+      "center": [
+        -0.1945,
+        -0.5158,
+        0.2681
+      ],
+      "triangles": 3672
+    },
+    "mental_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Mental nerve.l",
+      "center": [
+        0.1973,
+        -0.6545,
+        0.4494
+      ],
+      "triangles": 588
+    },
+    "mental_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Mental nerve.r",
+      "center": [
+        -0.1973,
+        -0.6545,
+        0.4494
+      ],
+      "triangles": 588
+    },
+    "lingual_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Lingual nerve.l",
+      "center": [
+        0.1939,
+        -0.3031,
+        0.136
+      ],
+      "triangles": 556
+    },
+    "lingual_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Lingual nerve.r",
+      "center": [
+        -0.1939,
+        -0.3031,
+        0.136
+      ],
+      "triangles": 556
+    },
+    "buccal_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Buccal nerve.l",
+      "center": [
+        0.3173,
+        -0.2865,
+        0.173
+      ],
+      "triangles": 572
+    },
+    "buccal_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Buccal nerve.r",
+      "center": [
+        -0.3173,
+        -0.2865,
+        0.173
+      ],
+      "triangles": 572
+    },
+    "mylohyoid_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Nerve to mylohyoid muscle.l",
+      "center": [
+        0.2372,
+        -0.5071,
+        0.1175
+      ],
+      "triangles": 752
+    },
+    "mylohyoid_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Nerve to mylohyoid muscle.r",
+      "center": [
+        -0.2372,
+        -0.5071,
+        0.1175
+      ],
+      "triangles": 752
+    },
+    "chorda_tympani_l": {
+      "module": "nerves",
+      "sourceName": "Chorda tympani.l",
+      "center": [
+        0.3125,
+        -0.068,
+        -0.1958
+      ],
+      "triangles": 376
+    },
+    "chorda_tympani_r": {
+      "module": "nerves",
+      "sourceName": "Chorda tympani.r",
+      "center": [
+        -0.3125,
+        -0.068,
+        -0.1958
+      ],
+      "triangles": 376
+    },
+    "facial_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Facial nerve (VII).l",
+      "center": [
+        0.3287,
+        -0.087,
+        0.0963
+      ],
+      "triangles": 5184
+    },
+    "facial_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Facial nerve (VII).r",
+      "center": [
+        -0.3287,
+        -0.087,
+        0.0963
+      ],
+      "triangles": 5185
+    },
+    "glossopharyngeal_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Glossopharyngeal nerve (IX).l",
+      "center": [
+        0.2121,
+        -0.5386,
+        -0.1865
+      ],
+      "triangles": 2714
+    },
+    "glossopharyngeal_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Glossopharyngeal nerve (IX).r",
+      "center": [
+        -0.2121,
+        -0.5386,
+        -0.1865
+      ],
+      "triangles": 2714
+    },
+    "vagus_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Vagus nerve (X).l",
+      "center": [
+        0.1529,
+        -0.5457,
+        -0.1924
+      ],
+      "triangles": 2332
+    },
+    "vagus_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Vagus nerve (X).r",
+      "center": [
+        -0.1529,
+        -0.5457,
+        -0.1924
+      ],
+      "triangles": 2332
+    },
+    "hypoglossal_nerve_l": {
+      "module": "nerves",
+      "sourceName": "Hypoglossal nerve (XII).l",
+      "center": [
+        0.1472,
+        -0.3344,
+        -0.0819
+      ],
+      "triangles": 3488
+    },
+    "hypoglossal_nerve_r": {
+      "module": "nerves",
+      "sourceName": "Hypoglossal nerve (XII).r",
+      "center": [
+        -0.1472,
+        -0.3344,
+        -0.0819
+      ],
+      "triangles": 3488
+    },
+    "masseter_superficial_l": {
+      "module": "muscles",
+      "sourceName": "Superficial part of masseter.l",
+      "center": [
+        0.4941,
+        -0.3174,
+        0.1193
+      ],
+      "triangles": 1402
+    },
+    "masseter_superficial_r": {
+      "module": "muscles",
+      "sourceName": "Superficial part of masseter.r",
+      "center": [
+        -0.4941,
+        -0.3174,
+        0.1193
+      ],
+      "triangles": 1402
+    },
+    "masseter_deep_l": {
+      "module": "muscles",
+      "sourceName": "Deep part of masseter.l",
+      "center": [
+        0.4829,
+        -0.2885,
+        0.018
+      ],
+      "triangles": 994
+    },
+    "masseter_deep_r": {
+      "module": "muscles",
+      "sourceName": "Deep part of masseter.r",
+      "center": [
+        -0.4829,
+        -0.2885,
+        0.018
+      ],
+      "triangles": 994
+    },
+    "temporalis_l": {
+      "module": "muscles",
+      "sourceName": "Temporalis muscle.l",
+      "center": [
+        0.5732,
+        0.2896,
+        -0.1856
+      ],
+      "triangles": 4500
+    },
+    "temporalis_r": {
+      "module": "muscles",
+      "sourceName": "Temporalis muscle.r",
+      "center": [
+        -0.5732,
+        0.2896,
+        -0.1856
+      ],
+      "triangles": 4500
+    },
+    "medial_pterygoid_l": {
+      "module": "muscles",
+      "sourceName": "Medial pterygoid muscle.l",
+      "center": [
+        0.2576,
+        -0.2354,
+        0.016
+      ],
+      "triangles": 496
+    },
+    "medial_pterygoid_r": {
+      "module": "muscles",
+      "sourceName": "Medial pterygoid muscle.r",
+      "center": [
+        -0.2576,
+        -0.2354,
+        0.016
+      ],
+      "triangles": 496
+    },
+    "lateral_pterygoid_sup_l": {
+      "module": "muscles",
+      "sourceName": "Superior head of lateral pterygoid muscle.l",
+      "center": [
+        0.3233,
+        0.0169,
+        -0.0375
+      ],
+      "triangles": 226
+    },
+    "lateral_pterygoid_sup_r": {
+      "module": "muscles",
+      "sourceName": "Superior head of lateral pterygoid muscle.r",
+      "center": [
+        -0.3233,
+        0.0169,
+        -0.0375
+      ],
+      "triangles": 226
+    },
+    "lateral_pterygoid_inf_l": {
+      "module": "muscles",
+      "sourceName": "Inferior head of lateral pterygoid muscle.l",
+      "center": [
+        0.3427,
+        -0.0866,
+        -0.058
+      ],
+      "triangles": 326
+    },
+    "lateral_pterygoid_inf_r": {
+      "module": "muscles",
+      "sourceName": "Inferior head of lateral pterygoid muscle.r",
+      "center": [
+        -0.3427,
+        -0.0866,
+        -0.058
+      ],
+      "triangles": 326
+    },
+    "digastric_ant_l": {
+      "module": "muscles",
+      "sourceName": "Anterior belly of digastric muscle.l",
+      "center": [
+        0.0927,
+        -0.7266,
+        0.2665
+      ],
+      "triangles": 392
+    },
+    "digastric_ant_r": {
+      "module": "muscles",
+      "sourceName": "Anterior belly of digastric muscle.r",
+      "center": [
+        -0.0927,
+        -0.7266,
+        0.2665
+      ],
+      "triangles": 392
+    },
+    "digastric_post_l": {
+      "module": "muscles",
+      "sourceName": "Posterior belly of digastric muscle.l",
+      "center": [
+        0.3542,
+        -0.4031,
+        -0.194
+      ],
+      "triangles": 1276
+    },
+    "digastric_post_r": {
+      "module": "muscles",
+      "sourceName": "Posterior belly of digastric muscle.r",
+      "center": [
+        -0.3542,
+        -0.4031,
+        -0.194
+      ],
+      "triangles": 1276
+    },
+    "mylohyoid_l": {
+      "module": "muscles",
+      "sourceName": "Mylohyoid muscle.l",
+      "center": [
+        0.1349,
+        -0.6281,
+        0.2851
+      ],
+      "triangles": 1122
+    },
+    "mylohyoid_r": {
+      "module": "muscles",
+      "sourceName": "Mylohyoid muscle.r",
+      "center": [
+        -0.1349,
+        -0.6281,
+        0.2851
+      ],
+      "triangles": 1122
+    },
+    "geniohyoid_l": {
+      "module": "muscles",
+      "sourceName": "Geniohyoid muscle.l",
+      "center": [
+        0.0569,
+        -0.6925,
+        0.248
+      ],
+      "triangles": 530
+    },
+    "geniohyoid_r": {
+      "module": "muscles",
+      "sourceName": "Geniohyoid muscle.r",
+      "center": [
+        -0.0569,
+        -0.6925,
+        0.248
+      ],
+      "triangles": 530
+    },
+    "stylohyoid_l": {
+      "module": "muscles",
+      "sourceName": "Stylohyoid muscle.l",
+      "center": [
+        0.256,
+        -0.4465,
+        -0.1122
+      ],
+      "triangles": 694
+    },
+    "stylohyoid_r": {
+      "module": "muscles",
+      "sourceName": "Stylohyoid muscle.r",
+      "center": [
+        -0.256,
+        -0.4465,
+        -0.1122
+      ],
+      "triangles": 694
+    },
+    "orbicularis_oris_l": {
+      "module": "muscles",
+      "sourceName": "Orbicularis oris muscle.l",
+      "center": [
+        0.1609,
+        -0.4362,
+        0.5632
+      ],
+      "triangles": 1880
+    },
+    "orbicularis_oris_r": {
+      "module": "muscles",
+      "sourceName": "Orbicularis oris muscle.r",
+      "center": [
+        -0.1609,
+        -0.4362,
+        0.5632
+      ],
+      "triangles": 1880
+    },
+    "zygomaticus_major_l": {
+      "module": "muscles",
+      "sourceName": "Zygomaticus major muscle.l",
+      "center": [
+        0.4079,
+        -0.2341,
+        0.3817
+      ],
+      "triangles": 798
+    },
+    "zygomaticus_major_r": {
+      "module": "muscles",
+      "sourceName": "Zygomaticus major muscle.r",
+      "center": [
+        -0.4079,
+        -0.2341,
+        0.3817
+      ],
+      "triangles": 798
+    },
+    "zygomaticus_minor_l": {
+      "module": "muscles",
+      "sourceName": "Zygomaticus minor muscle.l",
+      "center": [
+        0.3154,
+        -0.13,
+        0.4736
+      ],
+      "triangles": 432
+    },
+    "zygomaticus_minor_r": {
+      "module": "muscles",
+      "sourceName": "Zygomaticus minor muscle.r",
+      "center": [
+        -0.3154,
+        -0.13,
+        0.4736
+      ],
+      "triangles": 432
+    },
+    "levator_labii_sup_l": {
+      "module": "muscles",
+      "sourceName": "Levator labii superioris.l",
+      "center": [
+        0.2533,
+        -0.1322,
+        0.5144
+      ],
+      "triangles": 540
+    },
+    "levator_labii_sup_r": {
+      "module": "muscles",
+      "sourceName": "Levator labii superioris.r",
+      "center": [
+        -0.2533,
+        -0.1322,
+        0.5144
+      ],
+      "triangles": 540
+    },
+    "levator_anguli_oris_l": {
+      "module": "muscles",
+      "sourceName": "Levator anguli oris.l",
+      "center": [
+        0.2053,
+        -0.2253,
+        0.5065
+      ],
+      "triangles": 330
+    },
+    "levator_anguli_oris_r": {
+      "module": "muscles",
+      "sourceName": "Levator anguli oris.r",
+      "center": [
+        -0.2053,
+        -0.2253,
+        0.5065
+      ],
+      "triangles": 330
+    },
+    "depressor_anguli_oris_l": {
+      "module": "muscles",
+      "sourceName": "Depressor anguli oris.l",
+      "center": [
+        0.2388,
+        -0.5618,
+        0.377
+      ],
+      "triangles": 594
+    },
+    "depressor_anguli_oris_r": {
+      "module": "muscles",
+      "sourceName": "Depressor anguli oris.r",
+      "center": [
+        -0.2388,
+        -0.5618,
+        0.377
+      ],
+      "triangles": 594
+    },
+    "depressor_labii_inf_l": {
+      "module": "muscles",
+      "sourceName": "Depressor labii inferioris.l",
+      "center": [
+        0.1586,
+        -0.5991,
+        0.47
+      ],
+      "triangles": 832
+    },
+    "depressor_labii_inf_r": {
+      "module": "muscles",
+      "sourceName": "Depressor labii inferioris.r",
+      "center": [
+        -0.1586,
+        -0.5991,
+        0.47
+      ],
+      "triangles": 832
+    },
+    "mentalis_l": {
+      "module": "muscles",
+      "sourceName": "Mentalis muscle.l",
+      "center": [
+        0.0763,
+        -0.6953,
+        0.5389
+      ],
+      "triangles": 166
+    },
+    "mentalis_r": {
+      "module": "muscles",
+      "sourceName": "Mentalis muscle.r",
+      "center": [
+        -0.0763,
+        -0.6953,
+        0.5389
+      ],
+      "triangles": 166
+    },
+    "risorius_l": {
+      "module": "muscles",
+      "sourceName": "Risorius muscle.l",
+      "center": [
+        0.3856,
+        -0.4637,
+        0.3261
+      ],
+      "triangles": 592
+    },
+    "risorius_r": {
+      "module": "muscles",
+      "sourceName": "Risorius muscle.r",
+      "center": [
+        -0.3856,
+        -0.4637,
+        0.3261
+      ],
+      "triangles": 592
+    },
+    "orbicularis_oculi_l": {
+      "module": "muscles",
+      "sourceName": "Orbital part of orbicularis oculi.l",
+      "center": [
+        0.3123,
+        0.1727,
+        0.4618
+      ],
+      "triangles": 2390
+    },
+    "orbicularis_oculi_r": {
+      "module": "muscles",
+      "sourceName": "Orbital part of orbicularis oculi.r",
+      "center": [
+        -0.3123,
+        0.1727,
+        0.4618
+      ],
+      "triangles": 2390
+    },
+    "frontalis_l": {
+      "module": "muscles",
+      "sourceName": "Frontalis muscle.l",
+      "center": [
+        0.2926,
+        0.6433,
+        0.4107
+      ],
+      "triangles": 4500
+    },
+    "frontalis_r": {
+      "module": "muscles",
+      "sourceName": "Frontalis muscle.r",
+      "center": [
+        -0.2926,
+        0.6433,
+        0.4107
+      ],
+      "triangles": 4500
+    },
+    "occipitalis_l": {
+      "module": "muscles",
+      "sourceName": "Occipitalis muscle.l",
+      "center": [
+        0.3814,
+        0.2668,
+        -1.0642
+      ],
+      "triangles": 2602
+    },
+    "occipitalis_r": {
+      "module": "muscles",
+      "sourceName": "Occipitalis muscle.r",
+      "center": [
+        -0.3814,
+        0.2668,
+        -1.0642
+      ],
+      "triangles": 2602
+    },
+    "platysma_l": {
+      "module": "muscles",
+      "sourceName": "Platysma.l",
+      "center": [
+        0.2595,
+        -0.718,
+        0.117
+      ],
+      "triangles": 2699
+    },
+    "platysma_r": {
+      "module": "muscles",
+      "sourceName": "Platysma.r",
+      "center": [
+        -0.2595,
+        -0.718,
+        0.117
+      ],
+      "triangles": 2699
+    },
+    "genioglossus_l": {
+      "module": "muscles",
+      "sourceName": "Genioglossus muscle.l",
+      "center": [
+        0.0504,
+        -0.574,
+        0.3007
+      ],
+      "triangles": 3746
+    },
+    "genioglossus_r": {
+      "module": "muscles",
+      "sourceName": "Genioglossus muscle.r",
+      "center": [
+        -0.0504,
+        -0.574,
+        0.3007
+      ],
+      "triangles": 3746
+    },
+    "hyoglossus_l": {
+      "module": "muscles",
+      "sourceName": "Hyoglossus muscle.l",
+      "center": [
+        0.0909,
+        -0.6381,
+        0.239
+      ],
+      "triangles": 1424
+    },
+    "hyoglossus_r": {
+      "module": "muscles",
+      "sourceName": "Hyoglossus muscle.r",
+      "center": [
+        -0.0909,
+        -0.6381,
+        0.239
+      ],
+      "triangles": 1424
+    },
+    "tongue_body": {
+      "module": "muscles",
+      "sourceName": "Tongue",
+      "center": [
+        0.0,
+        -0.5675,
+        0.2505
+      ],
+      "triangles": 602
+    }
+  },
+  "landmarks": {
+    "foramen_ovale": [
+      0.2402,
+      0.0942,
+      -0.1275
+    ],
+    "foramen_rotundum": [
+      -0.1535,
+      0.164,
+      0.189
+    ],
+    "foramen_spinosum": [
+      0.3019,
+      0.0663,
+      -0.1816
+    ],
+    "hypoglossal_canal": [
+      -0.2189,
+      -0.1142,
+      -0.3439
+    ],
+    "mylohyoid_line": [
+      0.1776,
+      -0.4691,
+      0.0656
+    ],
+    "supraorbital_notch": [
+      0.2819,
+      0.4052,
+      0.6265
+    ],
+    "mandibular_symphysis": [
+      0.0,
+      -0.7011,
+      0.7005
+    ],
+    "tmj_condyle_r": [
+      -0.4476,
+      -0.0015,
+      -0.1704
+    ],
+    "tmj_condyle_l": [
+      0.4476,
+      -0.0015,
+      -0.1704
+    ],
+    "mental_foramen_r": [
+      -0.1973,
+      -0.6545,
+      0.4494
+    ],
+    "mandibular_foramen_l": [
+      0.3587,
+      -0.2902,
+      -0.0528
+    ]
+  },
+  "tmjPivot": [
+    -0.0,
+    -0.0015,
+    -0.1704
+  ]
+}

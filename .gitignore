@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+assets-raw/
+.DS_Store
+*.log
+.env*
+tsconfig.tsbuildinfo
