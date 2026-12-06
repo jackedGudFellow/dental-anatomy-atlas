@@ -6,8 +6,15 @@ import type {
   SystemLayerId,
   ToothNumberingSystem,
 } from "@/types/anatomy";
+import type {
+  AngleClassId,
+  BracketMaterialId,
+  ElasticTypeId,
+  OrthoMovementId,
+} from "@/data/anatomy/orthodontics";
 import {
   ANESTHESIA_BLOCKS,
+  ANGLE_CLASSIFICATIONS,
   INFECTION_SPACES,
   QUIZ_QUESTIONS,
   STRUCTURE_BY_ID,
@@ -95,7 +102,17 @@ interface AtlasStore {
   toothCutawayId: string | null;
   toothStudioId: string | null;
   showCreditsModal: boolean;
-  activeLeftTab: "layers" | "dissect" | "anesthesia" | "infections" | "quiz";
+  activeLeftTab: "layers" | "dissect" | "anesthesia" | "infections" | "ortho" | "quiz";
+
+  // Orthodontics & Braces System
+  bracesEnabled: boolean;
+  bracketStyle: BracketMaterialId;
+  ligatureColor: string;
+  angleClass: AngleClassId;
+  elasticType: ElasticTypeId;
+  orthoProgress: number; // 0 = full malocclusion, 1 = 100% aligned ideal Class I
+  orthoMovement: OrthoMovementId;
+  showForceVectors: boolean;
 
   // Camera
   cameraFlight: CameraFlightRequest | null;
@@ -155,7 +172,17 @@ interface AtlasStore {
   enterToothStudio: (toothId: string) => void;
   exitToothStudio: () => void;
   setShowCreditsModal: (open: boolean) => void;
-  setActiveLeftTab: (tab: "layers" | "dissect" | "anesthesia" | "infections" | "quiz") => void;
+  setActiveLeftTab: (tab: "layers" | "dissect" | "anesthesia" | "infections" | "ortho" | "quiz") => void;
+
+  // Orthodontics actions
+  setBracesEnabled: (enabled: boolean) => void;
+  setBracketStyle: (style: BracketMaterialId) => void;
+  setLigatureColor: (hex: string) => void;
+  setAngleClass: (cls: AngleClassId) => void;
+  setElasticType: (el: ElasticTypeId) => void;
+  setOrthoProgress: (v: number) => void;
+  setOrthoMovement: (m: OrthoMovementId) => void;
+  setShowForceVectors: (show: boolean) => void;
 
   flyCameraTo: (position: [number, number, number], target: [number, number, number]) => void;
   focusStructure: (id: string) => void;
@@ -240,6 +267,15 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
   showCreditsModal: false,
   activeLeftTab: "layers",
 
+  bracesEnabled: false,
+  bracketStyle: "metal",
+  ligatureColor: "#38bdf8",
+  angleClass: "class_i",
+  elasticType: "none",
+  orthoProgress: 0,
+  orthoMovement: "translation",
+  showForceVectors: false,
+
   cameraFlight: null,
 
   quizActive: false,
@@ -308,6 +344,11 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
       jawLateral: 0,
       activeAnesthesiaBlockId: null,
       activeInfectionSpaceId: null,
+      bracesEnabled: false,
+      angleClass: "class_i",
+      elasticType: "none",
+      orthoProgress: 0,
+      showForceVectors: false,
       layers: { ...DEFAULT_LAYERS },
     }),
 
@@ -409,6 +450,33 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
       if (!state.activeInfectionSpaceId) {
         get().setActiveInfectionSpace("submandibular_space");
       }
+    } else if (mode === "ortho") {
+      const isPhone = typeof window !== "undefined" && window.innerWidth < 768;
+      set({
+        studyMode: "ortho",
+        radiographMode: false,
+        xrayBoneMode: false,
+        activeAnesthesiaBlockId: null,
+        activeInfectionSpaceId: null,
+        quizActive: false,
+        bracesEnabled: true,
+        showLandmarks: false,
+        leftPanelOpen: !isPhone,
+        rightPanelOpen: false,
+        activeLeftTab: "ortho",
+        layers: {
+          ...DEFAULT_LAYERS,
+          cranium: { visible: true, opacity: 0.72 },
+          face_jaws: { visible: true, opacity: 0.85 },
+          dentition: { visible: true, opacity: 1 },
+          tmj: { visible: true, opacity: 0.75 },
+          nerves: { visible: false, opacity: 1 },
+          muscles: { visible: false, opacity: 0.85 },
+          vasculature: { visible: false, opacity: 1 },
+          glands: { visible: false, opacity: 0.88 },
+        },
+      });
+      get().applyPreset("intraoral");
     } else if (mode === "quiz") {
       set({
         studyMode: "quiz",
@@ -559,6 +627,23 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
 
   setShowCreditsModal: (open) => set({ showCreditsModal: open }),
   setActiveLeftTab: (tab) => set({ activeLeftTab: tab }),
+
+  setBracesEnabled: (enabled) => set({ bracesEnabled: enabled }),
+  setBracketStyle: (style) => set({ bracketStyle: style }),
+  setLigatureColor: (hex) => set({ ligatureColor: hex }),
+  setAngleClass: (cls) => {
+    const spec = ANGLE_CLASSIFICATIONS.find((c) => c.id === cls);
+    set({
+      angleClass: cls,
+      elasticType: spec ? spec.defaultElastic : "none",
+      orthoProgress: 0,
+      bracesEnabled: true,
+    });
+  },
+  setElasticType: (el) => set({ elasticType: el }),
+  setOrthoProgress: (v) => set({ orthoProgress: v }),
+  setOrthoMovement: (m) => set({ orthoMovement: m }),
+  setShowForceVectors: (show) => set({ showForceVectors: show }),
 
   flyCameraTo: (position, target) =>
     set({ cameraFlight: { position, target, nonce: Date.now() + Math.random() } }),

@@ -53,11 +53,11 @@ export function RightInspectorDrawer() {
     <>
       {/* Mobile tap-to-dismiss backdrop */}
       <div
-        className="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px] md:hidden"
+        className="fixed inset-0 z-30 bg-black/50 md:hidden"
         onClick={() => setRightPanelOpen(false)}
       />
 
-      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[82dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-80 md:rounded-none md:border-l md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 xl:w-96">
+      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[82dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-80 md:rounded-none md:border-l md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 md:backdrop-blur-xl xl:w-96">
         <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3">
           <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Clinical Anatomy Inspector

@@ -293,8 +293,8 @@
       "module": "dentition",
       "sourceName": "Upper medial incisor.r",
       "center": [
-        -0.0435,
-        -0.3604,
+        -0.0463,
+        -0.3595,
         0.6198
       ],
       "triangles": 1368
@@ -303,9 +303,9 @@
       "module": "dentition",
       "sourceName": "Upper lateral incisor.r",
       "center": [
-        -0.1032,
-        -0.3594,
-        0.5998
+        -0.1064,
+        -0.3575,
+        0.5988
       ],
       "triangles": 1412
     },
@@ -313,9 +313,9 @@
       "module": "dentition",
       "sourceName": "Upper canine.r",
       "center": [
-        -0.1708,
-        -0.3306,
-        0.5634
+        -0.164,
+        -0.3275,
+        0.5677
       ],
       "triangles": 1434
     },
@@ -323,9 +323,9 @@
       "module": "dentition",
       "sourceName": "Upper first premolar.r",
       "center": [
-        -0.2007,
-        -0.3308,
-        0.4881
+        -0.197,
+        -0.3283,
+        0.4967
       ],
       "triangles": 1651
     },
@@ -333,9 +333,9 @@
       "module": "dentition",
       "sourceName": "Upper second premolar.r",
       "center": [
-        -0.2305,
-        -0.3302,
-        0.4284
+        -0.231,
+        -0.3277,
+        0.4278
       ],
       "triangles": 1511
     },
@@ -343,9 +343,9 @@
       "module": "dentition",
       "sourceName": "Upper first molar tooth.r",
       "center": [
-        -0.2416,
-        -0.3164,
-        0.3414
+        -0.2415,
+        -0.3144,
+        0.3396
       ],
       "triangles": 2168
     },
@@ -353,9 +353,9 @@
       "module": "dentition",
       "sourceName": "Upper second molar tooth.r",
       "center": [
-        -0.2368,
-        -0.2913,
-        0.2561
+        -0.2346,
+        -0.2898,
+        0.2385
       ],
       "triangles": 1843
     },
@@ -363,8 +363,8 @@
       "module": "dentition",
       "sourceName": "Upper medial incisor.l",
       "center": [
-        0.0435,
-        -0.3604,
+        0.0463,
+        -0.3595,
         0.6198
       ],
       "triangles": 1368
@@ -373,9 +373,9 @@
       "module": "dentition",
       "sourceName": "Upper lateral incisor.l",
       "center": [
-        0.1032,
-        -0.3594,
-        0.5998
+        0.1064,
+        -0.3575,
+        0.5988
       ],
       "triangles": 1412
     },
@@ -383,9 +383,9 @@
       "module": "dentition",
       "sourceName": "Upper canine.l",
       "center": [
-        0.1708,
-        -0.3306,
-        0.5634
+        0.164,
+        -0.3275,
+        0.5677
       ],
       "triangles": 1434
     },
@@ -393,9 +393,9 @@
       "module": "dentition",
       "sourceName": "Upper first premolar.l",
       "center": [
-        0.2007,
-        -0.3308,
-        0.4881
+        0.197,
+        -0.3283,
+        0.4967
       ],
       "triangles": 1651
     },
@@ -403,9 +403,9 @@
       "module": "dentition",
       "sourceName": "Upper second premolar.l",
       "center": [
-        0.2305,
-        -0.3302,
-        0.4284
+        0.231,
+        -0.3277,
+        0.4278
       ],
       "triangles": 1511
     },
@@ -413,9 +413,9 @@
       "module": "dentition",
       "sourceName": "Upper first molar tooth.l",
       "center": [
-        0.2416,
-        -0.3164,
-        0.3414
+        0.2415,
+        -0.3144,
+        0.3396
       ],
       "triangles": 2168
     },
@@ -423,9 +423,9 @@
       "module": "dentition",
       "sourceName": "Upper second molar tooth.l",
       "center": [
-        0.2368,
-        -0.2913,
-        0.2561
+        0.2346,
+        -0.2898,
+        0.2385
       ],
       "triangles": 1843
     },
@@ -433,9 +433,9 @@
       "module": "dentition",
       "sourceName": "Lower medial incisor.l",
       "center": [
-        0.0312,
-        -0.5935,
-        0.55
+        0.0287,
+        -0.595,
+        0.5496
       ],
       "triangles": 984
     },
@@ -443,9 +443,9 @@
       "module": "dentition",
       "sourceName": "Lower lateral incisor.l",
       "center": [
-        0.0763,
-        -0.5936,
-        0.5482
+        0.0816,
+        -0.5955,
+        0.5477
       ],
       "triangles": 1033
     },
@@ -453,9 +453,9 @@
       "module": "dentition",
       "sourceName": "Lower canine.l",
       "center": [
-        0.128,
-        -0.6005,
-        0.5143
+        0.1335,
+        -0.6024,
+        0.5103
       ],
       "triangles": 1276
     },
@@ -463,9 +463,9 @@
       "module": "dentition",
       "sourceName": "Lower first premolar.l",
       "center": [
-        0.1686,
-        -0.5725,
-        0.4592
+        0.18,
+        -0.575,
+        0.442
       ],
       "triangles": 1207
     },
@@ -473,9 +473,9 @@
       "module": "dentition",
       "sourceName": "Lower second premolar.l",
       "center": [
-        0.1995,
-        -0.5628,
-        0.396
+        0.2071,
+        -0.5657,
+        0.3772
       ],
       "triangles": 1180
     },
@@ -483,9 +483,9 @@
       "module": "dentition",
       "sourceName": "Lower first molar tooth.l",
       "center": [
-        0.2281,
-        -0.5196,
-        0.3222
+        0.2354,
+        -0.5222,
+        0.3034
       ],
       "triangles": 4475
     },
@@ -493,9 +493,9 @@
       "module": "dentition",
       "sourceName": "Lower second molar tooth.l",
       "center": [
-        0.2623,
-        -0.4744,
-        0.2066
+        0.2677,
+        -0.4761,
+        0.1864
       ],
       "triangles": 1655
     },
@@ -503,9 +503,9 @@
       "module": "dentition",
       "sourceName": "Lower medial incisor.r",
       "center": [
-        -0.0312,
-        -0.5935,
-        0.55
+        -0.0287,
+        -0.595,
+        0.5496
       ],
       "triangles": 984
     },
@@ -513,9 +513,9 @@
       "module": "dentition",
       "sourceName": "Lower lateral incisor.r",
       "center": [
-        -0.0763,
-        -0.5936,
-        0.5482
+        -0.0816,
+        -0.5955,
+        0.5477
       ],
       "triangles": 1033
     },
@@ -523,9 +523,9 @@
       "module": "dentition",
       "sourceName": "Lower canine.r",
       "center": [
-        -0.128,
-        -0.6005,
-        0.5143
+        -0.1335,
+        -0.6024,
+        0.5103
       ],
       "triangles": 1276
     },
@@ -533,9 +533,9 @@
       "module": "dentition",
       "sourceName": "Lower first premolar.r",
       "center": [
-        -0.1686,
-        -0.5725,
-        0.4592
+        -0.18,
+        -0.575,
+        0.442
       ],
       "triangles": 1207
     },
@@ -543,9 +543,9 @@
       "module": "dentition",
       "sourceName": "Lower second premolar.r",
       "center": [
-        -0.1995,
-        -0.5628,
-        0.396
+        -0.2071,
+        -0.5657,
+        0.3772
       ],
       "triangles": 1180
     },
@@ -553,9 +553,9 @@
       "module": "dentition",
       "sourceName": "Lower first molar tooth.r",
       "center": [
-        -0.2281,
-        -0.5196,
-        0.3222
+        -0.2354,
+        -0.5222,
+        0.3034
       ],
       "triangles": 4475
     },
@@ -563,9 +563,9 @@
       "module": "dentition",
       "sourceName": "Lower second molar tooth.r",
       "center": [
-        -0.2623,
-        -0.4744,
-        0.2066
+        -0.2677,
+        -0.4761,
+        0.1864
       ],
       "triangles": 1655
     },
@@ -593,9 +593,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        -0.2326,
-        -0.268,
-        0.1818
+        -0.2306,
+        -0.2663,
+        0.1625
       ],
       "triangles": 1843
     },
@@ -603,9 +603,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        0.2326,
-        -0.268,
-        0.1818
+        0.2306,
+        -0.2663,
+        0.1625
       ],
       "triangles": 1843
     },
@@ -613,9 +613,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        0.2924,
-        -0.4328,
-        0.1046
+        0.298,
+        -0.4339,
+        0.0847
       ],
       "triangles": 1655
     },
@@ -623,9 +623,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        -0.2924,
-        -0.4328,
-        0.1046
+        -0.298,
+        -0.4339,
+        0.0847
       ],
       "triangles": 1655
     },
@@ -2541,5 +2541,343 @@
     -0.0,
     -0.0015,
     -0.1704
-  ]
+  ],
+  "bracketAnchors": {
+    "tooth_11": {
+      "pos": [
+        -0.0474,
+        -0.4368,
+        0.6824
+      ],
+      "normal": [
+        -0.11,
+        0.0,
+        0.9939
+      ]
+    },
+    "tooth_12": {
+      "pos": [
+        -0.106,
+        -0.4344,
+        0.6487
+      ],
+      "normal": [
+        -0.2977,
+        0.0,
+        0.9547
+      ]
+    },
+    "tooth_13": {
+      "pos": [
+        -0.1874,
+        -0.4197,
+        0.6094
+      ],
+      "normal": [
+        -0.4734,
+        0.0,
+        0.8808
+      ]
+    },
+    "tooth_14": {
+      "pos": [
+        -0.2342,
+        -0.4117,
+        0.5343
+      ],
+      "normal": [
+        -0.6242,
+        0.0,
+        0.7812
+      ]
+    },
+    "tooth_15": {
+      "pos": [
+        -0.2754,
+        -0.4096,
+        0.455
+      ],
+      "normal": [
+        -0.7918,
+        0.0,
+        0.6107
+      ]
+    },
+    "tooth_16": {
+      "pos": [
+        -0.2999,
+        -0.4015,
+        0.3655
+      ],
+      "normal": [
+        -0.941,
+        0.0,
+        0.3384
+      ]
+    },
+    "tooth_17": {
+      "pos": [
+        -0.3041,
+        -0.3597,
+        0.2503
+      ],
+      "normal": [
+        -0.9988,
+        0.0,
+        -0.0494
+      ]
+    },
+    "tooth_21": {
+      "pos": [
+        0.0474,
+        -0.4368,
+        0.6824
+      ],
+      "normal": [
+        0.11,
+        0.0,
+        0.9939
+      ]
+    },
+    "tooth_22": {
+      "pos": [
+        0.106,
+        -0.4344,
+        0.6487
+      ],
+      "normal": [
+        0.2977,
+        0.0,
+        0.9547
+      ]
+    },
+    "tooth_23": {
+      "pos": [
+        0.1874,
+        -0.4197,
+        0.6094
+      ],
+      "normal": [
+        0.4734,
+        0.0,
+        0.8808
+      ]
+    },
+    "tooth_24": {
+      "pos": [
+        0.2342,
+        -0.4117,
+        0.5343
+      ],
+      "normal": [
+        0.6242,
+        0.0,
+        0.7812
+      ]
+    },
+    "tooth_25": {
+      "pos": [
+        0.2754,
+        -0.4096,
+        0.455
+      ],
+      "normal": [
+        0.7918,
+        0.0,
+        0.6107
+      ]
+    },
+    "tooth_26": {
+      "pos": [
+        0.2999,
+        -0.4015,
+        0.3655
+      ],
+      "normal": [
+        0.941,
+        0.0,
+        0.3384
+      ]
+    },
+    "tooth_27": {
+      "pos": [
+        0.3041,
+        -0.3597,
+        0.2503
+      ],
+      "normal": [
+        0.9988,
+        0.0,
+        -0.0494
+      ]
+    },
+    "tooth_31": {
+      "pos": [
+        0.0238,
+        -0.5293,
+        0.619
+      ],
+      "normal": [
+        0.0773,
+        0.0,
+        0.997
+      ]
+    },
+    "tooth_32": {
+      "pos": [
+        0.076,
+        -0.5172,
+        0.6213
+      ],
+      "normal": [
+        0.235,
+        0.0,
+        0.972
+      ]
+    },
+    "tooth_33": {
+      "pos": [
+        0.142,
+        -0.518,
+        0.5889
+      ],
+      "normal": [
+        0.4271,
+        0.0,
+        0.9042
+      ]
+    },
+    "tooth_34": {
+      "pos": [
+        0.2057,
+        -0.502,
+        0.5007
+      ],
+      "normal": [
+        0.6334,
+        0.0,
+        0.7738
+      ]
+    },
+    "tooth_35": {
+      "pos": [
+        0.2435,
+        -0.4873,
+        0.4238
+      ],
+      "normal": [
+        0.8118,
+        0.0,
+        0.584
+      ]
+    },
+    "tooth_36": {
+      "pos": [
+        0.291,
+        -0.4644,
+        0.3258
+      ],
+      "normal": [
+        0.9674,
+        0.0,
+        0.2531
+      ]
+    },
+    "tooth_37": {
+      "pos": [
+        0.3199,
+        -0.4153,
+        0.1949
+      ],
+      "normal": [
+        0.9912,
+        0.0,
+        -0.1323
+      ]
+    },
+    "tooth_41": {
+      "pos": [
+        -0.0238,
+        -0.5293,
+        0.619
+      ],
+      "normal": [
+        -0.0773,
+        0.0,
+        0.997
+      ]
+    },
+    "tooth_42": {
+      "pos": [
+        -0.076,
+        -0.5172,
+        0.6213
+      ],
+      "normal": [
+        -0.235,
+        0.0,
+        0.972
+      ]
+    },
+    "tooth_43": {
+      "pos": [
+        -0.142,
+        -0.518,
+        0.5889
+      ],
+      "normal": [
+        -0.4271,
+        0.0,
+        0.9042
+      ]
+    },
+    "tooth_44": {
+      "pos": [
+        -0.2057,
+        -0.502,
+        0.5007
+      ],
+      "normal": [
+        -0.6334,
+        0.0,
+        0.7738
+      ]
+    },
+    "tooth_45": {
+      "pos": [
+        -0.2435,
+        -0.4873,
+        0.4238
+      ],
+      "normal": [
+        -0.8118,
+        0.0,
+        0.584
+      ]
+    },
+    "tooth_46": {
+      "pos": [
+        -0.291,
+        -0.4644,
+        0.3258
+      ],
+      "normal": [
+        -0.9674,
+        0.0,
+        0.2531
+      ]
+    },
+    "tooth_47": {
+      "pos": [
+        -0.3199,
+        -0.4153,
+        0.1949
+      ],
+      "normal": [
+        -0.9912,
+        0.0,
+        -0.1323
+      ]
+    }
+  }
 }

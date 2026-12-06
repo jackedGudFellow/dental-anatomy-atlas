@@ -190,4 +190,5 @@ export type StudyModeId =
   | "radiograph"
   | "anesthesia"
   | "infections"
+  | "ortho"
   | "quiz";

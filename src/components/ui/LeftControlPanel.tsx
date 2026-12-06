@@ -6,6 +6,7 @@ import {
   Scissors,
   Syringe,
   Flame,
+  Smile,
   GraduationCap,
   Eye,
   EyeOff,
@@ -22,12 +23,17 @@ import {
 import { useAtlasStore } from "@/store/atlasStore";
 import {
   ANESTHESIA_BLOCKS,
+  ANGLE_CLASSIFICATIONS,
+  BRACKET_STYLES,
   INFECTION_SPACES,
+  LIGATURE_COLORS,
+  ORTHO_BIOMECHANICS,
   QUIZ_QUESTIONS,
   STUDY_LAYER_PRESETS,
   SYSTEM_LAYERS,
 } from "@/data/anatomy";
 import type { QuizCategory } from "@/types/anatomy";
+import type { ElasticTypeId } from "@/data/anatomy/orthodontics";
 
 const QUIZ_CATEGORIES: QuizCategory[] = [
   "All",
@@ -82,6 +88,23 @@ export function LeftControlPanel() {
   const activeInfectionSpaceId = useAtlasStore((s) => s.activeInfectionSpaceId);
   const setActiveInfectionSpace = useAtlasStore((s) => s.setActiveInfectionSpace);
 
+  const bracesEnabled = useAtlasStore((s) => s.bracesEnabled);
+  const setBracesEnabled = useAtlasStore((s) => s.setBracesEnabled);
+  const bracketStyle = useAtlasStore((s) => s.bracketStyle);
+  const setBracketStyle = useAtlasStore((s) => s.setBracketStyle);
+  const ligatureColor = useAtlasStore((s) => s.ligatureColor);
+  const setLigatureColor = useAtlasStore((s) => s.setLigatureColor);
+  const angleClass = useAtlasStore((s) => s.angleClass);
+  const setAngleClass = useAtlasStore((s) => s.setAngleClass);
+  const elasticType = useAtlasStore((s) => s.elasticType);
+  const setElasticType = useAtlasStore((s) => s.setElasticType);
+  const orthoProgress = useAtlasStore((s) => s.orthoProgress);
+  const setOrthoProgress = useAtlasStore((s) => s.setOrthoProgress);
+  const orthoMovement = useAtlasStore((s) => s.orthoMovement);
+  const setOrthoMovement = useAtlasStore((s) => s.setOrthoMovement);
+  const showForceVectors = useAtlasStore((s) => s.showForceVectors);
+  const setShowForceVectors = useAtlasStore((s) => s.setShowForceVectors);
+
   const quizActive = useAtlasStore((s) => s.quizActive);
   const quizCompleted = useAtlasStore((s) => s.quizCompleted);
   const quizCategory = useAtlasStore((s) => s.quizCategory);
@@ -126,12 +149,17 @@ export function LeftControlPanel() {
   const currentQuestion = QUIZ_QUESTIONS.find((q) => q.id === currentQuestionId);
   const activeBlock = ANESTHESIA_BLOCKS.find((b) => b.id === activeAnesthesiaBlockId);
   const activeSpace = INFECTION_SPACES.find((s) => s.id === activeInfectionSpaceId);
+  const activeAngle =
+    ANGLE_CLASSIFICATIONS.find((c) => c.id === angleClass) ?? ANGLE_CLASSIFICATIONS[0];
+  const activeBio =
+    ORTHO_BIOMECHANICS.find((b) => b.id === orthoMovement) ?? ORTHO_BIOMECHANICS[0];
 
   const tabs = [
     { id: "layers" as const, label: "Layers", icon: Layers },
     { id: "dissect" as const, label: "Dissect", icon: Scissors },
     { id: "anesthesia" as const, label: "Blocks", icon: Syringe },
     { id: "infections" as const, label: "Spaces", icon: Flame },
+    { id: "ortho" as const, label: "Ortho", icon: Smile },
     { id: "quiz" as const, label: "Quiz", icon: GraduationCap },
   ];
 
@@ -139,11 +167,11 @@ export function LeftControlPanel() {
     <>
       {/* Mobile tap-to-dismiss backdrop */}
       <div
-        className="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px] md:hidden"
+        className="fixed inset-0 z-30 bg-black/50 md:hidden"
         onClick={() => setLeftPanelOpen(false)}
       />
 
-      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[78dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-76 md:rounded-none md:border-r md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 lg:w-80">
+      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[78dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-76 md:rounded-none md:border-r md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 md:backdrop-blur-xl lg:w-80">
         {/* iOS Bottom Sheet Handle + Close Header on Phones */}
         <div className="flex items-center justify-between px-4 pb-1 pt-2.5 md:hidden">
           <div className="h-1.5 w-10 rounded-full bg-slate-700" />
@@ -157,8 +185,8 @@ export function LeftControlPanel() {
           </button>
         </div>
 
-        {/* Smooth 5-Tab Bar */}
-        <div className="grid grid-cols-5 gap-0.5 border-b border-slate-800/80 p-1.5">
+        {/* Smooth 6-Tab Bar */}
+        <div className="grid grid-cols-6 gap-0.5 border-b border-slate-800/80 p-1.5">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -720,6 +748,225 @@ export function LeftControlPanel() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* === ORTHODONTICS SCIENCE & 3D BRACES TAB === */}
+        {activeTab === "ortho" && (
+          <div className="space-y-3.5">
+            {/* Master 3D Braces Toggle */}
+            <button
+              type="button"
+              onClick={() => setBracesEnabled(!bracesEnabled)}
+              className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
+                bracesEnabled
+                  ? "border-violet-400/60 bg-violet-500/20 text-violet-100"
+                  : "border-slate-800 bg-slate-900/70 text-slate-300"
+              }`}
+            >
+              <span className="flex items-center gap-1.5">
+                <Smile className="h-4 w-4 text-violet-300" />
+                3D Fixed Braces & Archwires
+              </span>
+              <span className="text-[10px] font-bold uppercase">
+                {bracesEnabled ? "ON" : "OFF"}
+              </span>
+            </button>
+
+            {/* Bracket System & Ligature Color */}
+            <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/65 p-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                Bracket Appliance System
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {BRACKET_STYLES.map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => {
+                      setBracketStyle(st.id);
+                      setBracesEnabled(true);
+                    }}
+                    className={`rounded-lg border px-2 py-1.5 text-left text-[11px] font-medium transition ${
+                      bracketStyle === st.id
+                        ? "border-violet-400 bg-violet-500/20 text-violet-100"
+                        : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
+              </div>
+
+              {bracketStyle !== "self_ligating" && (
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[10px] text-slate-400">Ligature Tie Color</span>
+                  <div className="flex items-center gap-1.5">
+                    {LIGATURE_COLORS.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setLigatureColor(c.hex)}
+                        title={c.label}
+                        className={`h-5 w-5 rounded-full transition ${
+                          ligatureColor === c.hex ? "ring-2 ring-white ring-offset-1 ring-offset-slate-950" : ""
+                        }`}
+                        style={{ backgroundColor: c.hex }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Angle's Classification & Treatment Progress Simulator */}
+            <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-900/65 p-3">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+                Angle&apos;s Malocclusion & Alignment
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {ANGLE_CLASSIFICATIONS.map((cls) => (
+                  <button
+                    key={cls.id}
+                    type="button"
+                    onClick={() => setAngleClass(cls.id)}
+                    className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
+                      angleClass === cls.id
+                        ? "border-sky-400 bg-sky-500/20 text-sky-100"
+                        : "border-slate-800 bg-slate-950/60 text-slate-300 hover:border-slate-700"
+                    }`}
+                  >
+                    {cls.shortName}
+                  </button>
+                ))}
+              </div>
+
+              {angleClass !== "class_i" && (
+                <div className="pt-1">
+                  <div className="flex justify-between text-[11px]">
+                    <span className="text-emerald-300">Treatment Alignment Progress</span>
+                    <span className="font-mono text-emerald-200">
+                      {Math.round(orthoProgress * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.02}
+                    value={orthoProgress}
+                    onChange={(e) => setOrthoProgress(parseFloat(e.target.value))}
+                    className="mt-1 h-1 w-full cursor-pointer"
+                  />
+                </div>
+              )}
+
+              {/* Intermaxillary Elastics Selector */}
+              <div>
+                <div className="mb-1 text-[10px] text-slate-400">
+                  Intermaxillary Elastics (Rubber Bands)
+                </div>
+                <div className="grid grid-cols-4 gap-1">
+                  {(
+                    [
+                      { id: "none", label: "None" },
+                      { id: "class_ii", label: "Class II" },
+                      { id: "class_iii", label: "Class III" },
+                      { id: "box", label: "Box" },
+                    ] as Array<{ id: ElasticTypeId; label: string }>
+                  ).map((el) => (
+                    <button
+                      key={el.id}
+                      type="button"
+                      onClick={() => {
+                        setElasticType(el.id);
+                        setBracesEnabled(true);
+                      }}
+                      className={`rounded-lg py-1 text-[10px] font-semibold transition ${
+                        elasticType === el.id
+                          ? "bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/50"
+                          : "bg-slate-950/70 text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {el.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1 rounded-lg bg-slate-950/75 p-2.5 text-[11px] text-slate-300">
+                <div className="font-bold text-slate-100">{activeAngle.name}</div>
+                <p>
+                  <strong className="text-sky-300">Molar Key:</strong> {activeAngle.molarRelation}
+                </p>
+                <p>
+                  <strong className="text-sky-300">Overjet / Overbite:</strong>{" "}
+                  {activeAngle.overjetMm} · {activeAngle.overbiteMm}
+                </p>
+                <p>
+                  <strong className="text-sky-300">Cephalometric ANB:</strong> {activeAngle.anbAngle}
+                </p>
+                <p className="pt-1 text-[10px] text-amber-200">
+                  <strong>INBDE Pearl:</strong> {activeAngle.inbdePearl}
+                </p>
+              </div>
+            </div>
+
+            {/* Orthodontic Biomechanics & Pressure/Tension Force Vectors */}
+            <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/65 p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-rose-300">
+                  Biomechanics & CRes Vectors
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowForceVectors(!showForceVectors);
+                    setBracesEnabled(true);
+                  }}
+                  className={`rounded px-2 py-0.5 text-[10px] font-bold ${
+                    showForceVectors
+                      ? "bg-rose-500/25 text-rose-200 ring-1 ring-rose-400/50"
+                      : "bg-slate-800 text-slate-400"
+                  }`}
+                >
+                  {showForceVectors ? "3D ON" : "3D OFF"}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1">
+                {ORTHO_BIOMECHANICS.map((bm) => (
+                  <button
+                    key={bm.id}
+                    type="button"
+                    onClick={() => setOrthoMovement(bm.id)}
+                    className={`rounded-lg px-2 py-1 text-[10px] font-semibold transition ${
+                      orthoMovement === bm.id
+                        ? "bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/40"
+                        : "bg-slate-950/60 text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {bm.name.split(" (")[0]}
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-1 rounded-lg bg-slate-950/75 p-2.5 text-[10px] text-slate-300">
+                <p>
+                  <strong className="text-amber-300">Optimal Force:</strong>{" "}
+                  {activeBio.optimalForceGrams} · <strong>M/F:</strong> {activeBio.mfRatio}
+                </p>
+                <p>
+                  <strong className="text-rose-300">Pressure (Resorption):</strong>{" "}
+                  {activeBio.pressureZone}
+                </p>
+                <p>
+                  <strong className="text-emerald-300">Tension (Apposition):</strong>{" "}
+                  {activeBio.tensionZone}
+                </p>
+                <p className="pt-0.5 text-amber-200">{activeBio.clinicalPearl}</p>
+              </div>
+            </div>
           </div>
         )}
 

@@ -79,11 +79,14 @@ function LiveProgressOverlay() {
 
 export function AtlasCanvas() {
   const [contextLost, setContextLost] = useState(false);
-  const [maxDpr, setMaxDpr] = useState<number>(2);
+  const [isMobile, setIsMobile] = useState(false);
 
   React.useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setMaxDpr(1.75);
+    if (typeof window !== "undefined") {
+      const mobile =
+        window.innerWidth < 900 ||
+        window.matchMedia("(pointer: coarse)").matches;
+      setIsMobile(mobile);
     }
   }, []);
 
@@ -109,11 +112,12 @@ export function AtlasCanvas() {
     <WebGLErrorBoundary>
       <div className="relative h-full w-full touch-none select-none overflow-hidden bg-[#070b12]">
         <Canvas
-          shadows
-          dpr={[1, maxDpr]}
+          shadows={!isMobile}
+          dpr={isMobile ? [1, 1.35] : [1, 2]}
+          performance={{ min: 0.5 }}
           camera={{ position: [0, 0.05, 3.6], fov: 38, near: 0.05, far: 40 }}
           gl={{
-            antialias: true,
+            antialias: !isMobile,
             localClippingEnabled: true,
             powerPreference: "high-performance",
           }}
@@ -129,7 +133,7 @@ export function AtlasCanvas() {
           }}
         >
           <Suspense fallback={null}>
-            <AtlasScene />
+            <AtlasScene isMobile={isMobile} />
           </Suspense>
         </Canvas>
 

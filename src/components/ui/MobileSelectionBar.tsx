@@ -40,7 +40,7 @@ export function MobileSelectionBar() {
   const toothCode = structure ? formatToothCode(structure, numberingSystem) : null;
 
   return (
-    <div className="pointer-events-auto absolute inset-x-3 bottom-[calc(3.35rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-2 rounded-2xl border border-slate-700/80 bg-slate-950/92 px-3 py-2 shadow-2xl backdrop-blur-xl md:hidden">
+    <div className="pointer-events-auto absolute inset-x-3 bottom-[calc(3.35rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-2 rounded-2xl border border-slate-700/80 bg-slate-950/95 px-3 py-2 shadow-2xl md:hidden">
       <button
         type="button"
         onClick={() => setRightPanelOpen(true)}

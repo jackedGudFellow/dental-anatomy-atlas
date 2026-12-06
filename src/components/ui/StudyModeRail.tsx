@@ -7,6 +7,7 @@ import {
   ScanLine,
   Syringe,
   Flame,
+  Smile,
   GraduationCap,
 } from "lucide-react";
 import { useAtlasStore } from "@/store/atlasStore";
@@ -49,6 +50,12 @@ const MODES: Array<{
     activeClass: "bg-rose-500/25 text-rose-200 ring-1 ring-rose-400/50",
   },
   {
+    id: "ortho",
+    label: "Braces",
+    icon: Smile,
+    activeClass: "bg-violet-500/25 text-violet-200 ring-1 ring-violet-400/50",
+  },
+  {
     id: "quiz",
     label: "Quiz (50)",
     icon: GraduationCap,
@@ -65,7 +72,7 @@ export function StudyModeRail() {
   if (odontogramOpen || toothStudioId) return null;
 
   return (
-    <div className="no-scrollbar pointer-events-auto absolute left-1/2 top-2.5 z-20 flex max-w-[95%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-slate-700/70 bg-slate-950/88 p-1 shadow-2xl backdrop-blur-xl">
+    <div className="no-scrollbar pointer-events-auto absolute left-1/2 top-2.5 z-20 flex max-w-[95%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-slate-700/70 bg-slate-950/95 p-1 shadow-2xl md:backdrop-blur-xl">
       {MODES.map(({ id, label, icon: Icon, activeClass }) => {
         const active = studyMode === id;
         return (

@@ -10,6 +10,12 @@ import { HEAD_AND_NECK_VASCULATURE } from "./vasculature";
 import { SALIVARY_GLANDS } from "./glands";
 import { ANESTHESIA_BLOCKS, DENTAL_LANDMARK_PINS } from "./anesthesiaBlocks";
 import { INFECTION_SPACES } from "./infectionSpaces";
+import {
+  ANGLE_CLASSIFICATIONS,
+  BRACKET_STYLES,
+  LIGATURE_COLORS,
+  ORTHO_BIOMECHANICS,
+} from "./orthodontics";
 import { QUIZ_QUESTIONS } from "./quiz";
 import type {
   AnatomicalStructure,
@@ -30,6 +36,10 @@ export {
   ANESTHESIA_BLOCKS,
   DENTAL_LANDMARK_PINS,
   INFECTION_SPACES,
+  ANGLE_CLASSIFICATIONS,
+  BRACKET_STYLES,
+  LIGATURE_COLORS,
+  ORTHO_BIOMECHANICS,
   QUIZ_QUESTIONS,
 };
 

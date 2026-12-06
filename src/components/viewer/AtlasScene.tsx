@@ -8,6 +8,8 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useAtlasStore } from "@/store/atlasStore";
 import {
   ANESTHESIA_BLOCKS,
+  ANGLE_CLASSIFICATIONS,
+  BRACKET_STYLES,
   DENTAL_LANDMARK_PINS,
   INFECTION_SPACES,
   STRUCTURE_BY_ID,
@@ -22,11 +24,20 @@ const NODE_CENTERS = manifestJson.nodes as unknown as Record<
   { center: [number, number, number] }
 >;
 
+const BRACKET_ANCHORS = (
+  manifestJson as unknown as {
+    bracketAnchors?: Record<
+      string,
+      { pos: [number, number, number]; normal: [number, number, number] }
+    >;
+  }
+).bracketAnchors ?? {};
+
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DRACO_PATH = `${BASE_PATH}/draco/`;
 
-// Preload default visible layers eagerly (vasculature & glands load seamlessly on demand or background)
-SYSTEM_LAYERS.slice(0, 5).forEach((layer) => {
+// Only preload the core visible layers on initial load (muscles/vasculature/glands lazy-load on toggle for fast mobile boot & low VRAM)
+SYSTEM_LAYERS.slice(0, 4).forEach((layer) => {
   useGLTF.preload(layer.glbPath, DRACO_PATH);
 });
 
@@ -37,6 +48,16 @@ const MANDIBLE_EXPLODE_DIR = new THREE.Vector3(0, -0.455, 0.198).normalize();
 const MAXILLA_L_EXPLODE_DIR = new THREE.Vector3(0.229, -0.117, 0.44).normalize();
 const MAXILLA_R_EXPLODE_DIR = new THREE.Vector3(-0.229, -0.117, 0.44).normalize();
 const MAXILLA_MID_EXPLODE_DIR = new THREE.Vector3(0, -0.12, 0.44).normalize();
+
+const UPPER_BRACKET_ORDER = [
+  "tooth_17", "tooth_16", "tooth_15", "tooth_14", "tooth_13", "tooth_12", "tooth_11",
+  "tooth_21", "tooth_22", "tooth_23", "tooth_24", "tooth_25", "tooth_26", "tooth_27",
+];
+
+const LOWER_BRACKET_ORDER = [
+  "tooth_47", "tooth_46", "tooth_45", "tooth_44", "tooth_43", "tooth_42", "tooth_41",
+  "tooth_31", "tooth_32", "tooth_33", "tooth_34", "tooth_35", "tooth_36", "tooth_37",
+];
 
 function isMandibularMovingId(id: string): boolean {
   if (id === "mandible" || id === "gingiva_mandibular") return true;
@@ -121,11 +142,6 @@ function getRoughnessForStructure(id: string): number {
   return 0.56;
 }
 
-/**
- * Bone material enhanced with BOTH Fresnel X-Ray Ghost mode (uXray)
- * AND Dental Radiograph / Lateral Ceph film density simulation (uRadiograph),
- * while preserving native Three.js clippingPlanes and lighting.
- */
 function createClinicalBoneMaterial(baseColor: string, roughness: number): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({
     color: baseColor,
@@ -170,9 +186,10 @@ interface ModuleGroupProps {
   moduleId: SystemLayerId;
   glbPath: string;
   clippingPlanes: THREE.Plane[];
+  isMobile: boolean;
 }
 
-function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) {
+function AnatomyModule({ moduleId, glbPath, clippingPlanes, isMobile }: ModuleGroupProps) {
   const { scene } = useGLTF(glbPath, DRACO_PATH);
 
   const layerState = useAtlasStore((s) => s.layers[moduleId]);
@@ -190,6 +207,8 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
   const activeInfectionSpaceId = useAtlasStore((s) => s.activeInfectionSpaceId);
   const quizRevealTargetIds = useAtlasStore((s) => s.quizRevealTargetIds);
   const toothStudioId = useAtlasStore((s) => s.toothStudioId);
+  const angleClass = useAtlasStore((s) => s.angleClass);
+  const orthoProgress = useAtlasStore((s) => s.orthoProgress);
 
   const selectStructure = useAtlasStore((s) => s.selectStructure);
   const setHovered = useAtlasStore((s) => s.setHovered);
@@ -202,6 +221,11 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
   const activeInfection = useMemo(
     () => INFECTION_SPACES.find((x) => x.id === activeInfectionSpaceId) ?? null,
     [activeInfectionSpaceId]
+  );
+
+  const angleSpec = useMemo(
+    () => ANGLE_CLASSIFICATIONS.find((c) => c.id === angleClass) ?? ANGLE_CLASSIFICATIONS[0],
+    [angleClass]
   );
 
   const meshEntries = useMemo(() => {
@@ -279,7 +303,7 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
       if (!mat) continue;
 
       const isSelected = selectedId === entry.id;
-      const isHovered = hoveredId === entry.id;
+      const isHovered = !isMobile && hoveredId === entry.id;
       const isGhostOther = isolatedId !== null && isolatedId !== entry.id;
       const isBlockNerve = activeBlock?.targetNerveIds.includes(entry.id) ?? false;
       const isBlockTooth = activeBlock?.anesthetizedToothIds.includes(entry.id) ?? false;
@@ -359,12 +383,8 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
         emissiveIntensity = 0.22;
       }
 
-      if (mat.userData.uXray) {
-        mat.userData.uXray.value = useFresnelXray ? 1.0 : 0.0;
-      }
-      if (mat.userData.uRadiograph) {
-        mat.userData.uRadiograph.value = useRadiograph ? 1.0 : 0.0;
-      }
+      if (mat.userData.uXray) mat.userData.uXray.value = useFresnelXray ? 1.0 : 0.0;
+      if (mat.userData.uRadiograph) mat.userData.uRadiograph.value = useRadiograph ? 1.0 : 0.0;
 
       mat.color.set(colorHex);
       mat.emissive.set(emissiveHex);
@@ -382,6 +402,7 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
     layerState.opacity,
     selectedId,
     hoveredId,
+    isMobile,
     isolatedId,
     xrayBoneMode,
     radiographMode,
@@ -394,23 +415,31 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
 
   if (!layerState.visible) return null;
 
+  // TMJ + Angle's Malocclusion sagittal offset (smoothly corrects to 0 as orthoProgress -> 1!)
+  const remainingMalocclusion = 1 - orthoProgress;
+  const orthoMandibleZ = angleSpec.mandibleOffsetZ * remainingMalocclusion;
   const openAngleRad = jawOpen * 0.46;
-  const translateForward = Math.max(0, jawOpen - 0.25) * 0.14 + jawProtrude * 0.14;
+  const translateForward =
+    Math.max(0, jawOpen - 0.25) * 0.14 + jawProtrude * 0.14 + orthoMandibleZ;
   const translateDown = Math.max(0, jawOpen - 0.25) * 0.08;
   const translateLateral = jawLateral * 0.12;
 
-  const handlePointerOver = (e: ThreeEvent<PointerEvent>, id: string) => {
-    e.stopPropagation();
-    if (isolatedId && isolatedId !== id) return;
-    setHovered(id);
-    document.body.style.cursor = "pointer";
-  };
+  const handlePointerOver = isMobile
+    ? undefined
+    : (e: ThreeEvent<PointerEvent>, id: string) => {
+        e.stopPropagation();
+        if (isolatedId && isolatedId !== id) return;
+        setHovered(id);
+        document.body.style.cursor = "pointer";
+      };
 
-  const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation();
-    setHovered(null);
-    document.body.style.cursor = "auto";
-  };
+  const handlePointerOut = isMobile
+    ? undefined
+    : (e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        setHovered(null);
+        document.body.style.cursor = "auto";
+      };
 
   const handleClick = (e: ThreeEvent<MouseEvent>, id: string) => {
     e.stopPropagation();
@@ -429,10 +458,17 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
     const discForward = entry.isTmjDisc ? translateForward * 0.85 : 0;
     const discDown = entry.isTmjDisc ? translateDown * 0.7 : 0;
 
+    // Class II Div 1 / Div 2 upper incisor proclination/retroclination animation
+    const isUpperCentral = entry.id === "tooth_11" || entry.id === "tooth_21";
+    const incisorZShift =
+      isUpperCentral && angleSpec.upperIncisorPitchRad !== 0
+        ? -angleSpec.upperIncisorPitchRad * 0.14 * remainingMalocclusion
+        : 0;
+
     const pos: [number, number, number] = [
       entry.explodeDir.x * explodeAmp,
       entry.explodeDir.y * explodeAmp - discDown,
-      entry.explodeDir.z * explodeAmp + discForward,
+      entry.explodeDir.z * explodeAmp + discForward + incisorZShift,
     ];
 
     return (
@@ -442,9 +478,9 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
         geometry={entry.geometry}
         material={materials[entry.id]}
         position={pos}
-        castShadow={!radiographMode}
-        receiveShadow={!radiographMode}
-        onPointerOver={(e) => handlePointerOver(e, entry.id)}
+        castShadow={!radiographMode && !isMobile}
+        receiveShadow={!radiographMode && !isMobile}
+        onPointerOver={handlePointerOver ? (e) => handlePointerOver(e, entry.id) : undefined}
         onPointerOut={handlePointerOut}
         onClick={(e) => handleClick(e, entry.id)}
       />
@@ -470,6 +506,274 @@ function AnatomyModule({ moduleId, glbPath, clippingPlanes }: ModuleGroupProps) 
           <group position={[-TMJ_PIVOT.x, -TMJ_PIVOT.y, -TMJ_PIVOT.z]}>
             {mandibularEntries.map(renderMesh)}
           </group>
+        </group>
+      )}
+    </group>
+  );
+}
+
+/**
+ * 3D Fixed Orthodontic Appliance (Edgewise Brackets, Molar Tubes, Archwires,
+ * Intermaxillary Class II/III Elastics, and Pressure/Tension Biomechanics Vectors)
+ */
+function BracesAndOrthoOverlay() {
+  const bracesEnabled = useAtlasStore((s) => s.bracesEnabled);
+  const bracketStyle = useAtlasStore((s) => s.bracketStyle);
+  const ligatureColor = useAtlasStore((s) => s.ligatureColor);
+  const angleClass = useAtlasStore((s) => s.angleClass);
+  const elasticType = useAtlasStore((s) => s.elasticType);
+  const orthoProgress = useAtlasStore((s) => s.orthoProgress);
+  const orthoMovement = useAtlasStore((s) => s.orthoMovement);
+  const showForceVectors = useAtlasStore((s) => s.showForceVectors);
+  const jawOpen = useAtlasStore((s) => s.jawOpen);
+  const jawProtrude = useAtlasStore((s) => s.jawProtrude);
+  const jawLateral = useAtlasStore((s) => s.jawLateral);
+  const toothStudioId = useAtlasStore((s) => s.toothStudioId);
+
+  const styleSpec = useMemo(
+    () => BRACKET_STYLES.find((s) => s.id === bracketStyle) ?? BRACKET_STYLES[0],
+    [bracketStyle]
+  );
+
+  const angleSpec = useMemo(
+    () => ANGLE_CLASSIFICATIONS.find((c) => c.id === angleClass) ?? ANGLE_CLASSIFICATIONS[0],
+    [angleClass]
+  );
+
+  const remainingMalocclusion = 1 - orthoProgress;
+  const incisorZShift = -angleSpec.upperIncisorPitchRad * 0.14 * remainingMalocclusion;
+  const orthoMandibleZ = angleSpec.mandibleOffsetZ * remainingMalocclusion;
+  const openAngleRad = jawOpen * 0.46;
+  const translateForward =
+    Math.max(0, jawOpen - 0.25) * 0.14 + jawProtrude * 0.14 + orthoMandibleZ;
+  const translateDown = Math.max(0, jawOpen - 0.25) * 0.08;
+  const translateLateral = jawLateral * 0.12;
+
+  // Build continuous smooth maxillary & mandibular archwire geometries
+  const { upperWireGeom, lowerWireGeom } = useMemo(() => {
+    const buildWire = (order: string[], isUpper: boolean) => {
+      const pts: THREE.Vector3[] = [];
+      for (const tid of order) {
+        const a = BRACKET_ANCHORS[tid];
+        if (!a) continue;
+        const zExtra = isUpper && (tid === "tooth_11" || tid === "tooth_21") ? incisorZShift : 0;
+        const n = new THREE.Vector3(...a.normal);
+        // Archwire sits inside the bracket slot ~0.011 outward from enamel
+        pts.push(
+          new THREE.Vector3(a.pos[0], a.pos[1], a.pos[2] + zExtra).addScaledVector(n, 0.011)
+        );
+      }
+      if (pts.length < 4) return null;
+      const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.35);
+      return new THREE.TubeGeometry(curve, 64, 0.0042, 8, false);
+    };
+    return {
+      upperWireGeom: buildWire(UPPER_BRACKET_ORDER, true),
+      lowerWireGeom: buildWire(LOWER_BRACKET_ORDER, false),
+    };
+  }, [incisorZShift]);
+
+  useEffect(() => {
+    return () => {
+      upperWireGeom?.dispose();
+      lowerWireGeom?.dispose();
+    };
+  }, [upperWireGeom, lowerWireGeom]);
+
+  // Compute dynamic world-space intermaxillary elastic bands (Class II / III / Box)
+  const elasticCylinders = useMemo(() => {
+    if (!bracesEnabled || elasticType === "none") return [];
+    const pairs: Array<[string, string]> =
+      elasticType === "class_ii"
+        ? [
+            ["tooth_13", "tooth_46"],
+            ["tooth_23", "tooth_36"],
+          ]
+        : elasticType === "class_iii"
+        ? [
+            ["tooth_16", "tooth_43"],
+            ["tooth_26", "tooth_33"],
+          ]
+        : [
+            ["tooth_14", "tooth_44"],
+            ["tooth_15", "tooth_45"],
+            ["tooth_24", "tooth_34"],
+            ["tooth_25", "tooth_35"],
+          ];
+
+    // Transform mandibular bracket point by current TMJ + Angle matrix
+    const mandRot = new THREE.Euler(openAngleRad, -jawLateral * 0.08, 0);
+    const mandOffset = new THREE.Vector3(
+      TMJ_PIVOT.x + translateLateral,
+      TMJ_PIVOT.y - translateDown,
+      TMJ_PIVOT.z + translateForward
+    );
+
+    const out: Array<{
+      key: string;
+      mid: THREE.Vector3;
+      quat: THREE.Quaternion;
+      length: number;
+    }> = [];
+
+    for (const [upId, lowId] of pairs) {
+      const ua = BRACKET_ANCHORS[upId];
+      const la = BRACKET_ANCHORS[lowId];
+      if (!ua || !la) continue;
+
+      const pUp = new THREE.Vector3(...ua.pos).addScaledVector(
+        new THREE.Vector3(...ua.normal),
+        0.015
+      );
+      const pLowLocal = new THREE.Vector3(...la.pos).addScaledVector(
+        new THREE.Vector3(...la.normal),
+        0.015
+      );
+      const pLowWorld = pLowLocal
+        .clone()
+        .sub(TMJ_PIVOT)
+        .applyEuler(mandRot)
+        .add(mandOffset);
+
+      const dir = pLowWorld.clone().sub(pUp);
+      const length = dir.length();
+      if (length < 0.005) continue;
+      const mid = pUp.clone().add(pLowWorld).multiplyScalar(0.5);
+      const quat = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        dir.normalize()
+      );
+      out.push({ key: `${upId}_${lowId}`, mid, quat, length });
+    }
+    return out;
+  }, [
+    bracesEnabled,
+    elasticType,
+    openAngleRad,
+    jawLateral,
+    translateLateral,
+    translateDown,
+    translateForward,
+  ]);
+
+  if (!bracesEnabled || toothStudioId) return null;
+
+  const renderBracketSet = (order: string[], isUpper: boolean) =>
+    order.map((tid) => {
+      const a = BRACKET_ANCHORS[tid];
+      if (!a) return null;
+      const isMolar = tid.endsWith("6") || tid.endsWith("7");
+      const zExtra = isUpper && (tid === "tooth_11" || tid === "tooth_21") ? incisorZShift : 0;
+      const n = new THREE.Vector3(...a.normal).normalize();
+      const pos = new THREE.Vector3(a.pos[0], a.pos[1], a.pos[2] + zExtra).addScaledVector(
+        n,
+        0.006
+      );
+      const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+
+      return (
+        <group key={tid} position={pos} quaternion={quat}>
+          {/* Bracket Base + Tie Wings / Molar Buccal Tube */}
+          <mesh>
+            <boxGeometry args={[isMolar ? 0.036 : 0.026, isMolar ? 0.022 : 0.024, 0.014]} />
+            <meshStandardMaterial
+              color={styleSpec.color}
+              metalness={styleSpec.metalness}
+              roughness={styleSpec.roughness}
+            />
+          </mesh>
+          {/* Elastomeric O-Ring Ligature Tie (omitted on self-ligating & molar tubes) */}
+          {bracketStyle !== "self_ligating" && !isMolar && (
+            <mesh position={[0, 0, 0.004]}>
+              <torusGeometry args={[0.013, 0.0032, 8, 16]} />
+              <meshStandardMaterial
+                color={ligatureColor}
+                roughness={0.35}
+                emissive={ligatureColor}
+                emissiveIntensity={0.22}
+              />
+            </mesh>
+          )}
+        </group>
+      );
+    });
+
+  // Biomechanics Pressure/Tension indicator on Maxillary Left Central Incisor (tooth_21)
+  const bioCenter = NODE_CENTERS["tooth_21"]?.center ?? [0.045, -0.36, 0.62];
+
+  return (
+    <group name="orthodontic_braces_system">
+      {/* Upper Arch Brackets + Archwire */}
+      {renderBracketSet(UPPER_BRACKET_ORDER, true)}
+      {upperWireGeom && (
+        <mesh geometry={upperWireGeom}>
+          <meshStandardMaterial color="#e2e8f0" metalness={0.92} roughness={0.14} />
+        </mesh>
+      )}
+
+      {/* Lower Arch Brackets + Archwire (moves in lockstep with TMJ & Angle's malocclusion!) */}
+      <group
+        position={[
+          TMJ_PIVOT.x + translateLateral,
+          TMJ_PIVOT.y - translateDown,
+          TMJ_PIVOT.z + translateForward,
+        ]}
+        rotation={[openAngleRad, -jawLateral * 0.08, 0]}
+      >
+        <group position={[-TMJ_PIVOT.x, -TMJ_PIVOT.y, -TMJ_PIVOT.z]}>
+          {renderBracketSet(LOWER_BRACKET_ORDER, false)}
+          {lowerWireGeom && (
+            <mesh geometry={lowerWireGeom}>
+              <meshStandardMaterial color="#e2e8f0" metalness={0.92} roughness={0.14} />
+            </mesh>
+          )}
+        </group>
+      </group>
+
+      {/* Intermaxillary Elastics (Class II / Class III / Box) */}
+      {elasticCylinders.map((el) => (
+        <mesh key={el.key} position={el.mid} quaternion={el.quat}>
+          <cylinderGeometry args={[0.0055, 0.0055, el.length, 8]} />
+          <meshStandardMaterial
+            color={elasticType === "class_ii" ? "#34d399" : elasticType === "class_iii" ? "#f43f5e" : "#fbbf24"}
+            emissive={elasticType === "class_ii" ? "#10b981" : elasticType === "class_iii" ? "#e11d48" : "#d97706"}
+            emissiveIntensity={0.45}
+            roughness={0.3}
+          />
+        </mesh>
+      ))}
+
+      {/* Orthodontic Biomechanics Overlay: CRes + Pressure (Resorption) vs Tension (Apposition) */}
+      {showForceVectors && (
+        <group position={bioCenter}>
+          {/* Center of Resistance (CRes ~40% apical to alveolar crest) */}
+          <mesh position={[0, 0.055, 0]} renderOrder={14}>
+            <sphereGeometry args={[0.022, 16, 16]} />
+            <meshBasicMaterial color="#fbbf24" depthTest={false} />
+          </mesh>
+          {/* Pressure Zone (Osteoclast Bone Resorption) */}
+          <mesh
+            position={orthoMovement === "intrusion" ? [0, 0.12, 0] : [0, 0.04, -0.055]}
+            renderOrder={13}
+          >
+            <sphereGeometry args={[0.036, 16, 16]} />
+            <meshBasicMaterial color="#f43f5e" transparent opacity={0.6} depthTest={false} />
+          </mesh>
+          {/* Tension Zone (Osteoblast Bone Deposition) */}
+          <mesh
+            position={orthoMovement === "intrusion" ? [0, -0.03, 0] : [0, 0.04, 0.055]}
+            renderOrder={13}
+          >
+            <sphereGeometry args={[0.036, 16, 16]} />
+            <meshBasicMaterial color="#34d399" transparent opacity={0.6} depthTest={false} />
+          </mesh>
+          <Html distanceFactor={3.5} position={[0.14, 0.08, 0.08]} style={{ pointerEvents: "none" }}>
+            <div className="space-y-0.5 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-950/95 px-2.5 py-1.5 text-[10px] shadow-xl">
+              <div className="font-bold text-amber-300">● CRes (Center of Resistance)</div>
+              <div className="font-semibold text-rose-300">● Pressure: Osteoclast Resorption</div>
+              <div className="font-semibold text-emerald-300">● Tension: Osteoblast Deposition</div>
+            </div>
+          </Html>
         </group>
       )}
     </group>
@@ -508,7 +812,7 @@ function ClippingPlaneGuides() {
   );
 }
 
-function LandmarkPinsOverlay() {
+function LandmarkPinsOverlay({ isMobile }: { isMobile: boolean }) {
   const showLandmarks = useAtlasStore((s) => s.showLandmarks);
   const selectedLandmarkId = useAtlasStore((s) => s.selectedLandmarkId);
   const hoveredLandmarkId = useAtlasStore((s) => s.hoveredLandmarkId);
@@ -524,37 +828,43 @@ function LandmarkPinsOverlay() {
     <group name="dental_landmark_pins">
       {DENTAL_LANDMARK_PINS.map((pin) => {
         const isSelected = selectedLandmarkId === pin.id;
-        const isHovered = hoveredLandmarkId === pin.id;
+        const isHovered = !isMobile && hoveredLandmarkId === pin.id;
         const isQuizReveal = quizRevealTargetIds.includes(pin.id);
         const radius = isQuizReveal ? 0.044 : isSelected || isHovered ? 0.036 : 0.024;
 
         return (
           <group key={pin.id} position={pin.position}>
-            {/* Invisible generous 44px-equivalent touch hit sphere for effortless finger taps on iPhone & iPad */}
             <mesh
               renderOrder={quizActive || isQuizReveal ? 13 : 3}
               onClick={(e) => {
                 e.stopPropagation();
                 selectLandmark(pin.id);
               }}
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                setHoveredLandmark(pin.id);
-                document.body.style.cursor = "pointer";
-              }}
-              onPointerOut={(e) => {
-                e.stopPropagation();
-                setHoveredLandmark(null);
-                document.body.style.cursor = "auto";
-              }}
+              onPointerOver={
+                isMobile
+                  ? undefined
+                  : (e) => {
+                      e.stopPropagation();
+                      setHoveredLandmark(pin.id);
+                      document.body.style.cursor = "pointer";
+                    }
+              }
+              onPointerOut={
+                isMobile
+                  ? undefined
+                  : (e) => {
+                      e.stopPropagation();
+                      setHoveredLandmark(null);
+                      document.body.style.cursor = "auto";
+                    }
+              }
             >
-              <sphereGeometry args={[0.058, 12, 12]} />
+              <sphereGeometry args={[0.058, 10, 10]} />
               <meshBasicMaterial transparent opacity={0} depthWrite={false} depthTest={false} />
             </mesh>
 
-            {/* Visible crisp anatomical pin */}
             <mesh renderOrder={quizActive || isQuizReveal ? 12 : 2}>
-              <sphereGeometry args={[radius, 16, 16]} />
+              <sphereGeometry args={[radius, 14, 14]} />
               <meshStandardMaterial
                 color={
                   isQuizReveal
@@ -574,10 +884,10 @@ function LandmarkPinsOverlay() {
             {((!quizActive && isSelected) || isQuizReveal) && (
               <Html distanceFactor={4.5} center style={{ pointerEvents: "none" }}>
                 <div
-                  className={`whitespace-nowrap rounded-md border px-2 py-1 text-[11px] font-medium shadow-lg backdrop-blur-md ${
+                  className={`whitespace-nowrap rounded-md border px-2 py-1 text-[11px] font-medium shadow-lg ${
                     isQuizReveal
                       ? "border-emerald-400/70 bg-emerald-950/95 text-emerald-100"
-                      : "border-sky-400/50 bg-slate-950/90 text-sky-100"
+                      : "border-sky-400/50 bg-slate-950/95 text-sky-100"
                   }`}
                 >
                   {isQuizReveal ? `✓ ${pin.name}` : pin.name}
@@ -591,9 +901,6 @@ function LandmarkPinsOverlay() {
   );
 }
 
-/**
- * 3D Local Anesthesia Needle Trajectory & Complication Danger-Zone Simulator
- */
 function AnesthesiaNeedleSimulator() {
   const activeBlockId = useAtlasStore((s) => s.activeAnesthesiaBlockId);
   const showDangerZones = useAtlasStore((s) => s.showDangerZones);
@@ -635,9 +942,8 @@ function AnesthesiaNeedleSimulator() {
 
   return (
     <group name="anesthesia_needle_simulator">
-      {/* 3D Metallic Needle Shaft */}
       <mesh position={needleTransform.mid} quaternion={needleTransform.quat} renderOrder={11}>
-        <cylinderGeometry args={[0.007, 0.004, needleTransform.length, 12]} />
+        <cylinderGeometry args={[0.007, 0.004, needleTransform.length, 10]} />
         <meshStandardMaterial
           color="#e2e8f0"
           metalness={0.85}
@@ -647,10 +953,8 @@ function AnesthesiaNeedleSimulator() {
           depthTest={false}
         />
       </mesh>
-
-      {/* Syringe Hub at Entry End */}
       <mesh position={needleTransform.entry} quaternion={needleTransform.quat} renderOrder={11}>
-        <cylinderGeometry args={[0.024, 0.018, 0.14, 14]} />
+        <cylinderGeometry args={[0.024, 0.018, 0.14, 12]} />
         <meshStandardMaterial
           color="#0ea5e9"
           metalness={0.3}
@@ -660,51 +964,30 @@ function AnesthesiaNeedleSimulator() {
           depthTest={false}
         />
       </mesh>
-
-      {/* Emerald Deposition Zone at Needle Bevel Tip */}
       <group position={block.injectionPoint}>
         <mesh renderOrder={12}>
-          <sphereGeometry args={[0.036, 20, 20]} />
-          <meshStandardMaterial
-            color="#34d399"
-            emissive="#10b981"
-            emissiveIntensity={1.5}
-            depthTest={false}
-          />
+          <sphereGeometry args={[0.036, 16, 16]} />
+          <meshStandardMaterial color="#34d399" emissive="#10b981" emissiveIntensity={1.5} depthTest={false} />
         </mesh>
         <mesh ref={ringRef} renderOrder={11}>
-          <sphereGeometry args={[0.072, 18, 18]} />
+          <sphereGeometry args={[0.072, 14, 14]} />
           <meshBasicMaterial color="#34d399" transparent opacity={0.28} wireframe depthTest={false} />
         </mesh>
         <Html distanceFactor={4.5} position={[0, 0.11, 0]} center style={{ pointerEvents: "none" }}>
-          <div className="whitespace-nowrap rounded-md border border-emerald-400/60 bg-emerald-950/92 px-2.5 py-1 text-[11px] font-semibold text-emerald-100 shadow-xl backdrop-blur-md">
+          <div className="whitespace-nowrap rounded-md border border-emerald-400/60 bg-emerald-950/95 px-2.5 py-1 text-[11px] font-semibold text-emerald-100 shadow-xl">
             💉 {block.shortName} · {block.depthMm.split(" ")[0]}
           </div>
         </Html>
       </group>
-
-      {/* Pulsing Crimson Complication / Danger Zone */}
       {showDangerZones && block.dangerZone && (
         <group position={block.dangerZone.position}>
           <mesh ref={dangerRef} renderOrder={10}>
-            <sphereGeometry args={[block.dangerZone.radius, 20, 20]} />
-            <meshBasicMaterial
-              color="#f43f5e"
-              transparent
-              opacity={0.22}
-              depthWrite={false}
-              depthTest={false}
-            />
+            <sphereGeometry args={[block.dangerZone.radius, 16, 16]} />
+            <meshBasicMaterial color="#f43f5e" transparent opacity={0.22} depthWrite={false} depthTest={false} />
           </mesh>
           <mesh renderOrder={10}>
-            <sphereGeometry args={[block.dangerZone.radius * 1.03, 14, 14]} />
-            <meshBasicMaterial
-              color="#fb7185"
-              transparent
-              opacity={0.45}
-              wireframe
-              depthTest={false}
-            />
+            <sphereGeometry args={[block.dangerZone.radius * 1.03, 12, 12]} />
+            <meshBasicMaterial color="#fb7185" transparent opacity={0.45} wireframe depthTest={false} />
           </mesh>
           <Html
             distanceFactor={4.8}
@@ -712,7 +995,7 @@ function AnesthesiaNeedleSimulator() {
             center
             style={{ pointerEvents: "none" }}
           >
-            <div className="whitespace-nowrap rounded-md border border-rose-500/70 bg-rose-950/92 px-2 py-0.5 text-[10px] font-semibold text-rose-100 shadow-lg backdrop-blur-md">
+            <div className="whitespace-nowrap rounded-md border border-rose-500/70 bg-rose-950/95 px-2 py-0.5 text-[10px] font-semibold text-rose-100 shadow-lg">
               ⚠ {block.dangerZone.label}
             </div>
           </Html>
@@ -722,9 +1005,6 @@ function AnesthesiaNeedleSimulator() {
   );
 }
 
-/**
- * 3D Odontogenic Infection Spread Pathway & Fascial Space Volume Visualizer
- */
 function InfectionSpreadOverlay() {
   const activeSpaceId = useAtlasStore((s) => s.activeInfectionSpaceId);
   const pulseOrbRef = useRef<THREE.Mesh>(null);
@@ -737,7 +1017,7 @@ function InfectionSpreadOverlay() {
   const { curve, tubeGeom } = useMemo(() => {
     if (!space || space.spreadPath.length < 2) return { curve: null, tubeGeom: null };
     const c = new THREE.CatmullRomCurve3(space.spreadPath.map((p) => new THREE.Vector3(...p)));
-    return { curve: c, tubeGeom: new THREE.TubeGeometry(c, 32, 0.015, 10, false) };
+    return { curve: c, tubeGeom: new THREE.TubeGeometry(c, 28, 0.015, 8, false) };
   }, [space]);
 
   useEffect(() => {
@@ -749,8 +1029,7 @@ function InfectionSpreadOverlay() {
   useFrame(({ clock }) => {
     if (curve && pulseOrbRef.current) {
       const t = (clock.getElapsedTime() * 0.45) % 1;
-      const pt = curve.getPointAt(t);
-      pulseOrbRef.current.position.copy(pt);
+      pulseOrbRef.current.position.copy(curve.getPointAt(t));
     }
   });
 
@@ -761,50 +1040,32 @@ function InfectionSpreadOverlay() {
 
   return (
     <group name="infection_spread_overlay">
-      {/* Translucent Fascial Space Volume */}
       <mesh position={space.center} scale={space.radii} renderOrder={9}>
-        <sphereGeometry args={[1, 24, 24]} />
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={0.45}
-          transparent
-          opacity={0.28}
-          depthWrite={false}
-        />
+        <sphereGeometry args={[1, 20, 20]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.45} transparent opacity={0.28} depthWrite={false} />
       </mesh>
       <mesh position={space.center} scale={space.radii} renderOrder={9}>
-        <sphereGeometry args={[1.02, 16, 16]} />
+        <sphereGeometry args={[1.02, 14, 14]} />
         <meshBasicMaterial color={color} transparent opacity={0.42} wireframe />
       </mesh>
-
-      {/* Animated Spread Pathway Tube & Pulse Orb */}
       {tubeGeom && (
         <mesh geometry={tubeGeom} renderOrder={11}>
-          <meshStandardMaterial
-            color="#fb7185"
-            emissive="#e11d48"
-            emissiveIntensity={1.1}
-            transparent
-            opacity={0.85}
-            depthTest={false}
-          />
+          <meshStandardMaterial color="#fb7185" emissive="#e11d48" emissiveIntensity={1.1} transparent opacity={0.85} depthTest={false} />
         </mesh>
       )}
       {curve && (
         <mesh ref={pulseOrbRef} renderOrder={12}>
-          <sphereGeometry args={[0.032, 14, 14]} />
+          <sphereGeometry args={[0.032, 12, 12]} />
           <meshBasicMaterial color="#fef08a" depthTest={false} />
         </mesh>
       )}
-
       <Html
         distanceFactor={4.8}
         position={[space.center[0], space.center[1] + space.radii[1] + 0.08, space.center[2]]}
         center
         style={{ pointerEvents: "none" }}
       >
-        <div className="whitespace-nowrap rounded-md border border-rose-400/70 bg-rose-950/92 px-2.5 py-1 text-[11px] font-semibold text-rose-100 shadow-xl backdrop-blur-md">
+        <div className="whitespace-nowrap rounded-md border border-rose-400/70 bg-rose-950/95 px-2.5 py-1 text-[11px] font-semibold text-rose-100 shadow-xl">
           🔥 {space.shortName} ({space.severity})
         </div>
       </Html>
@@ -812,9 +1073,6 @@ function InfectionSpreadOverlay() {
   );
 }
 
-/**
- * 3D Single-Tooth Morphology Studio Pins (Cusps, Ridges, Furcation, Apices)
- */
 function ToothStudioOverlay() {
   const toothStudioId = useAtlasStore((s) => s.toothStudioId);
   if (!toothStudioId) return null;
@@ -830,16 +1088,11 @@ function ToothStudioOverlay() {
       {features.map((feat) => (
         <group key={feat.id} position={feat.offset}>
           <mesh renderOrder={12}>
-            <sphereGeometry args={[0.014, 14, 14]} />
-            <meshStandardMaterial
-              color="#38bdf8"
-              emissive="#0ea5e9"
-              emissiveIntensity={1.3}
-              depthTest={false}
-            />
+            <sphereGeometry args={[0.014, 12, 12]} />
+            <meshStandardMaterial color="#38bdf8" emissive="#0ea5e9" emissiveIntensity={1.3} depthTest={false} />
           </mesh>
           <Html distanceFactor={1.8} position={[0.025, 0.015, 0]} style={{ pointerEvents: "none" }}>
-            <div className="whitespace-nowrap rounded-md border border-sky-400/50 bg-slate-950/90 px-2 py-0.5 text-[10px] font-medium text-sky-100 shadow-lg backdrop-blur-md">
+            <div className="whitespace-nowrap rounded-md border border-sky-400/50 bg-slate-950/95 px-2 py-0.5 text-[10px] font-medium text-sky-100 shadow-lg">
               {feat.label}
             </div>
           </Html>
@@ -854,7 +1107,6 @@ function CameraRig() {
   const { camera, size } = useThree();
   const cameraFlight = useAtlasStore((s) => s.cameraFlight);
 
-  // Automatically widen vertical FOV on narrow portrait phones/iPads so the skull never clips horizontally
   useEffect(() => {
     const persp = camera as THREE.PerspectiveCamera;
     if (!persp.isPerspectiveCamera) return;
@@ -905,7 +1157,7 @@ function CameraRig() {
       ref={controlsRef}
       makeDefault
       enableDamping
-      dampingFactor={0.07}
+      dampingFactor={0.08}
       rotateSpeed={0.85}
       zoomSpeed={0.95}
       panSpeed={0.85}
@@ -923,7 +1175,8 @@ function CameraRig() {
   );
 }
 
-export function AtlasScene() {
+export function AtlasScene({ isMobile }: { isMobile: boolean }) {
+  const layers = useAtlasStore((s) => s.layers);
   const clippingEnabled = useAtlasStore((s) => s.clippingEnabled);
   const clipSagittal = useAtlasStore((s) => s.clipSagittal);
   const clipCoronal = useAtlasStore((s) => s.clipCoronal);
@@ -944,34 +1197,39 @@ export function AtlasScene() {
     <>
       <color attach="background" args={[radiographMode ? "#020408" : "#070b12"]} />
 
-      {/* 3-Point Medical Atlas Studio Lighting */}
-      <hemisphereLight args={["#dbeafe", "#1e293b", radiographMode ? 1.1 : 0.75]} />
+      {/* 3-Point Medical Atlas Studio Lighting (zero shadow-map pass on mobile for locked 60 FPS!) */}
+      <hemisphereLight args={["#dbeafe", "#1e293b", radiographMode ? 1.1 : isMobile ? 0.92 : 0.75]} />
       <directionalLight
         position={[3.5, 4.5, 4.5]}
         intensity={radiographMode ? 0.6 : 1.55}
         color="#fffbf0"
-        castShadow={!radiographMode}
+        castShadow={!radiographMode && !isMobile}
         shadow-mapSize={[1024, 1024]}
       />
-      <directionalLight position={[-4, 1.5, 2]} intensity={0.75} color="#bae6fd" />
+      <directionalLight position={[-4, 1.5, 2]} intensity={0.78} color="#bae6fd" />
       <directionalLight position={[0, -2.5, -4]} intensity={0.65} color="#93c5fd" />
-      <pointLight position={[0, -0.5, 2.2]} intensity={0.45} color="#fff7ed" />
+      {!isMobile && <pointLight position={[0, -0.5, 2.2]} intensity={0.45} color="#fff7ed" />}
 
       {!radiographMode && !toothStudioId && (
         <gridHelper args={[6, 24, "#1e293b", "#0f172a"]} position={[0, -1.25, 0]} />
       )}
 
-      {SYSTEM_LAYERS.map((layer) => (
-        <AnatomyModule
-          key={layer.id}
-          moduleId={layer.id}
-          glbPath={layer.glbPath}
-          clippingPlanes={clippingPlanes}
-        />
-      ))}
+      {/* Lazy-mount hidden layers so phones only decode & allocate GPU buffers for active systems */}
+      {SYSTEM_LAYERS.map((layer) =>
+        layers[layer.id].visible ? (
+          <AnatomyModule
+            key={layer.id}
+            moduleId={layer.id}
+            glbPath={layer.glbPath}
+            clippingPlanes={clippingPlanes}
+            isMobile={isMobile}
+          />
+        ) : null
+      )}
 
+      <BracesAndOrthoOverlay />
       <ClippingPlaneGuides />
-      <LandmarkPinsOverlay />
+      <LandmarkPinsOverlay isMobile={isMobile} />
       <AnesthesiaNeedleSimulator />
       <InfectionSpreadOverlay />
       <ToothStudioOverlay />
