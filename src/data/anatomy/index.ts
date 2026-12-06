@@ -1,8 +1,15 @@
 import { CRANIUM_AND_JAW_BONES } from "./bones";
-import { DENTITION_STRUCTURES, TOOTH_CUTAWAY_LAYERS } from "./teeth";
+import {
+  DENTITION_STRUCTURES,
+  TOOTH_CUTAWAY_LAYERS,
+  getToothStudioFeatures,
+} from "./teeth";
 import { CRANIAL_NERVES } from "./nerves";
 import { HEAD_AND_JAW_MUSCLES } from "./muscles";
+import { HEAD_AND_NECK_VASCULATURE } from "./vasculature";
+import { SALIVARY_GLANDS } from "./glands";
 import { ANESTHESIA_BLOCKS, DENTAL_LANDMARK_PINS } from "./anesthesiaBlocks";
+import { INFECTION_SPACES } from "./infectionSpaces";
 import { QUIZ_QUESTIONS } from "./quiz";
 import type {
   AnatomicalStructure,
@@ -15,10 +22,14 @@ export {
   CRANIUM_AND_JAW_BONES,
   DENTITION_STRUCTURES,
   TOOTH_CUTAWAY_LAYERS,
+  getToothStudioFeatures,
   CRANIAL_NERVES,
   HEAD_AND_JAW_MUSCLES,
+  HEAD_AND_NECK_VASCULATURE,
+  SALIVARY_GLANDS,
   ANESTHESIA_BLOCKS,
   DENTAL_LANDMARK_PINS,
+  INFECTION_SPACES,
   QUIZ_QUESTIONS,
 };
 
@@ -27,6 +38,8 @@ export const ALL_STRUCTURES: AnatomicalStructure[] = [
   ...DENTITION_STRUCTURES,
   ...CRANIAL_NERVES,
   ...HEAD_AND_JAW_MUSCLES,
+  ...HEAD_AND_NECK_VASCULATURE,
+  ...SALIVARY_GLANDS,
 ];
 
 export const STRUCTURE_BY_ID: Record<string, AnatomicalStructure> = Object.fromEntries(
@@ -61,11 +74,11 @@ export const SYSTEM_LAYERS: Array<{
   },
   {
     id: "dentition",
-    label: "Permanent Dentition (32 Teeth)",
-    shortLabel: "Teeth",
+    label: "Permanent Dentition (32 Teeth + Gingiva)",
+    shortLabel: "Teeth & Gums",
     color: "#f8fafc",
     glbPath: `${BASE_PATH}/models/dentition.glb`,
-    description: "All 32 adult teeth (Universal / FDI / Palmer) + periodontal gingiva",
+    description: "All 32 adult teeth (Universal / FDI / Palmer) + upper & lower gingiva",
   },
   {
     id: "tmj",
@@ -73,23 +86,120 @@ export const SYSTEM_LAYERS: Array<{
     shortLabel: "TMJ",
     color: "#38bdf8",
     glbPath: `${BASE_PATH}/models/tmj.glb`,
-    description: "Articular disc, joint capsule, lateral TMJ, sphenomandibular & stylomandibular ligaments",
+    description: "Articular disc, capsule, lateral TMJ, sphenomandibular & stylomandibular ligaments",
   },
   {
     id: "nerves",
-    label: "Cranial Nerves (CN V, VII, IX, X, XII)",
+    label: "Cranial Nerves & V2 Dental Branches",
     shortLabel: "Nerves",
     color: "#facc15",
     glbPath: `${BASE_PATH}/models/nerves.glb`,
-    description: "Trigeminal V1/V2/V3, IAN, Lingual, Mental, Buccal, Chorda Tympani, Facial VII & more",
+    description: "CN V1/V2/V3, PSA/MSA/ASA, Palatine, IAN, Lingual, Auriculotemporal, CN VII, IX, X, XII",
   },
   {
     id: "muscles",
-    label: "Mastication, Facial & Tongue Muscles",
+    label: "Mastication, Facial, Tongue & Pharynx",
     shortLabel: "Muscles",
     color: "#e11d48",
     glbPath: `${BASE_PATH}/models/muscles.glb`,
-    description: "Masseter, temporalis, pterygoids, suprahyoids, facial expression & tongue muscles",
+    description: "Masseter, temporalis, pterygoids, buccinator, suprahyoids, tongue & pharynx",
+  },
+  {
+    id: "vasculature",
+    label: "Arteries, Veins & Cavernous Sinus",
+    shortLabel: "Vasculature",
+    color: "#ef4444",
+    glbPath: `${BASE_PATH}/models/vasculature.glb`,
+    description: "Maxillary, IAN, PSA, Facial, Carotid arteries; Jugular, Ophthalmic veins & Cavernous sinus",
+  },
+  {
+    id: "glands",
+    label: "Salivary Glands & Ducts",
+    shortLabel: "Salivary Glands",
+    color: "#f59e0b",
+    glbPath: `${BASE_PATH}/models/glands.glb`,
+    description: "Parotid + Stensen's duct, Submandibular + Wharton's duct, Sublingual gland",
+  },
+];
+
+export interface StudyLayerPreset {
+  id: string;
+  label: string;
+  description: string;
+  xray: boolean;
+  radiograph?: boolean;
+  preset: CameraPresetId;
+  layers: Partial<Record<SystemLayerId, { visible: boolean; opacity: number }>>;
+}
+
+export const STUDY_LAYER_PRESETS: StudyLayerPreset[] = [
+  {
+    id: "skull_teeth",
+    label: "Skull & Teeth",
+    description: "Classic osteology + 32 permanent teeth",
+    xray: false,
+    preset: "anterior",
+    layers: {
+      cranium: { visible: true, opacity: 1 },
+      face_jaws: { visible: true, opacity: 1 },
+      dentition: { visible: true, opacity: 1 },
+      tmj: { visible: true, opacity: 1 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: false, opacity: 0.85 },
+      vasculature: { visible: false, opacity: 1 },
+      glands: { visible: false, opacity: 0.9 },
+    },
+  },
+  {
+    id: "dental_nerves_xray",
+    label: "Dental Nerves X-Ray",
+    description: "Fresnel ghost bone + CN V2/V3 branches",
+    xray: true,
+    preset: "lateral_left",
+    layers: {
+      cranium: { visible: true, opacity: 0.75 },
+      face_jaws: { visible: true, opacity: 0.75 },
+      dentition: { visible: true, opacity: 1 },
+      tmj: { visible: true, opacity: 0.6 },
+      nerves: { visible: true, opacity: 1 },
+      muscles: { visible: false, opacity: 0.85 },
+      vasculature: { visible: false, opacity: 1 },
+      glands: { visible: false, opacity: 0.9 },
+    },
+  },
+  {
+    id: "vascular_glands",
+    label: "Vessels & Glands",
+    description: "Maxillary/Facial vessels + Parotid & Submandibular",
+    xray: true,
+    preset: "lateral_right",
+    layers: {
+      cranium: { visible: true, opacity: 0.6 },
+      face_jaws: { visible: true, opacity: 0.6 },
+      dentition: { visible: true, opacity: 0.9 },
+      tmj: { visible: false, opacity: 0.6 },
+      nerves: { visible: true, opacity: 0.85 },
+      muscles: { visible: false, opacity: 0.85 },
+      vasculature: { visible: true, opacity: 1 },
+      glands: { visible: true, opacity: 0.88 },
+    },
+  },
+  {
+    id: "mastication_tmj",
+    label: "Mastication & TMJ",
+    description: "Jaw musculature + TMJ disc & ligaments",
+    xray: false,
+    preset: "infratemporal",
+    layers: {
+      cranium: { visible: true, opacity: 0.85 },
+      face_jaws: { visible: true, opacity: 0.9 },
+      dentition: { visible: true, opacity: 1 },
+      tmj: { visible: true, opacity: 1 },
+      nerves: { visible: false, opacity: 1 },
+      muscles: { visible: true, opacity: 0.92 },
+      vasculature: { visible: false, opacity: 1 },
+      glands: { visible: false, opacity: 0.85 },
+    },
   },
 ];
 
@@ -109,7 +219,8 @@ export const CAMERA_PRESETS: CameraPresetConfig[] = [
   { id: "inferior", label: "Cranial Base", position: [0, -3.5, 0.4], target: [0, -0.05, -0.05] },
   { id: "intraoral", label: "Intraoral", position: [0, -0.45, 2.0], target: [0, -0.42, 0.35] },
   { id: "infratemporal", label: "Infratemporal", position: [2.1, -0.35, 1.3], target: [0.3, -0.25, 0.05] },
-  { id: "tmj", label: "TMJ Close-Up", position: [-1.85, 0.05, 0.55], target: [-0.55, -0.02, -0.15] },
+  { id: "tmj", label: "TMJ", position: [-1.85, 0.05, 0.55], target: [-0.45, -0.02, -0.17] },
+  { id: "radiograph", label: "Lat Ceph", position: [-3.85, -0.08, 0.0], target: [0, -0.12, 0.12] },
 ];
 
 export function formatToothCode(
@@ -135,6 +246,8 @@ export function searchAnatomy(query: string): AnatomicalStructure[] {
     }
     if (s.nerveMeta?.cranialNerve.toLowerCase().includes(q)) return true;
     if (s.muscleMeta?.group.toLowerCase().includes(q)) return true;
+    if (s.vesselMeta?.kind.toLowerCase().includes(q)) return true;
+    if (s.glandMeta?.duct.toLowerCase().includes(q)) return true;
     return false;
-  }).slice(0, 20);
+  }).slice(0, 24);
 }

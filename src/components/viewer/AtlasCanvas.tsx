@@ -3,6 +3,7 @@
 import React, { Component, Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
+import { ArrowLeft, ScanLine } from "lucide-react";
 import { AtlasScene } from "./AtlasScene";
 import { useAtlasStore } from "@/store/atlasStore";
 import {
@@ -69,7 +70,7 @@ function LiveProgressOverlay() {
           />
         </div>
         <p className="text-[11px] text-slate-400">
-          155 Draco-compressed meshes (CC BY-SA 4.0)
+          243 Draco-compressed structures across 8 systems
         </p>
       </div>
     </div>
@@ -83,6 +84,10 @@ export function AtlasCanvas() {
   const hoveredLandmarkId = useAtlasStore((s) => s.hoveredLandmarkId);
   const numberingSystem = useAtlasStore((s) => s.numberingSystem);
   const quizActive = useAtlasStore((s) => s.quizActive);
+  const radiographMode = useAtlasStore((s) => s.radiographMode);
+  const setRadiographMode = useAtlasStore((s) => s.setRadiographMode);
+  const toothStudioId = useAtlasStore((s) => s.toothStudioId);
+  const exitToothStudio = useAtlasStore((s) => s.exitToothStudio);
 
   const hoveredStruct = hoveredId ? STRUCTURE_BY_ID[hoveredId] : null;
   const hoveredLandmark = hoveredLandmarkId
@@ -91,6 +96,7 @@ export function AtlasCanvas() {
   const hoveredToothCode = hoveredStruct
     ? formatToothCode(hoveredStruct, numberingSystem)
     : null;
+  const studioTooth = toothStudioId ? STRUCTURE_BY_ID[toothStudioId] : null;
 
   return (
     <WebGLErrorBoundary>
@@ -122,6 +128,40 @@ export function AtlasCanvas() {
 
         <LiveProgressOverlay />
 
+        {/* Radiograph Lightbox HUD Frame */}
+        {radiographMode && (
+          <div className="pointer-events-none absolute inset-3 z-10 rounded-2xl border border-slate-500/30 shadow-[inset_0_0_80px_rgba(0,0,0,0.85)]">
+            <div className="pointer-events-auto absolute left-3 top-3 flex items-center gap-2 rounded-full border border-slate-600/60 bg-slate-950/90 px-3 py-1 text-[11px] font-mono text-slate-200 backdrop-blur-md">
+              <ScanLine className="h-3.5 w-3.5 text-sky-400" />
+              <span>RADIOGRAPH / LAT CEPH SIMULATION</span>
+              <button
+                type="button"
+                onClick={() => setRadiographMode(false)}
+                className="ml-1 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-sky-300 hover:bg-slate-700"
+              >
+                Exit
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 3D Single-Tooth Morphology Studio Banner */}
+        {studioTooth && (
+          <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-sky-400/50 bg-slate-950/92 px-4 py-1.5 shadow-2xl backdrop-blur-md">
+            <span className="text-xs font-semibold text-sky-100">
+              3D Tooth Studio: {studioTooth.name}
+            </span>
+            <button
+              type="button"
+              onClick={exitToothStudio}
+              className="flex items-center gap-1 rounded-full bg-sky-500 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950 transition hover:bg-sky-400"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              Full Skull
+            </button>
+          </div>
+        )}
+
         {contextLost && (
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm">
             <div className="rounded-xl border border-amber-500/50 bg-slate-900 p-4 text-center text-xs text-amber-100">
@@ -130,7 +170,7 @@ export function AtlasCanvas() {
           </div>
         )}
 
-        {/* Hover HUD Badge for meshes OR landmark pins (hidden during active quiz) */}
+        {/* Hover HUD Badge for meshes OR landmark pins */}
         {!quizActive && (hoveredLandmark || hoveredStruct) && (
           <div className="pointer-events-none absolute bottom-16 left-1/2 z-20 -translate-x-1/2 rounded-full border border-sky-400/40 bg-slate-950/92 px-4 py-1.5 shadow-xl backdrop-blur-md">
             <div className="flex items-center gap-2 text-xs">
@@ -140,7 +180,7 @@ export function AtlasCanvas() {
                   <span className="font-semibold text-amber-100">
                     {hoveredLandmark.name}
                   </span>
-                  <span className="italic text-slate-400">
+                  <span className="hidden italic text-slate-400 sm:inline">
                     {hoveredLandmark.latinName}
                   </span>
                 </>

@@ -1,0 +1,110 @@
+import type { AnatomicalStructure } from "@/types/anatomy";
+
+const pairedGland = (
+  baseId: string,
+  baseName: string,
+  latinName: string,
+  ta2Id: string,
+  fmaId: string,
+  secretionType: string,
+  duct: string,
+  oralOpening: string,
+  parasympatheticSupply: string,
+  summary: string,
+  clinicalPearl: string
+): AnatomicalStructure[] => [
+  {
+    id: `${baseId}_l`,
+    name: `Left ${baseName}`,
+    latinName: `${latinName} (sinister)`,
+    ta2Id,
+    fmaId,
+    module: "glands",
+    category: "gland",
+    side: "left",
+    summary,
+    clinicalPearl,
+    glandMeta: { secretionType, duct, oralOpening, parasympatheticSupply },
+  },
+  {
+    id: `${baseId}_r`,
+    name: `Right ${baseName}`,
+    latinName: `${latinName} (dexter)`,
+    ta2Id,
+    fmaId,
+    module: "glands",
+    category: "gland",
+    side: "right",
+    summary,
+    clinicalPearl,
+    glandMeta: { secretionType, duct, oralOpening, parasympatheticSupply },
+  },
+];
+
+export const SALIVARY_GLANDS: AnatomicalStructure[] = [
+  ...pairedGland(
+    "parotid_gland",
+    "Parotid Gland",
+    "Glandula parotidea",
+    "TA2:2934",
+    "FMA:59790",
+    "Purely Serous (watery, amylase-rich; ~25% of resting saliva, >50% stimulated)",
+    "Parotid duct (Stensen's duct)",
+    "Parotid papilla on buccal mucosa opposite the maxillary 2nd molar",
+    "CN IX (Glossopharyngeal) -> Lesser petrosal -> Otic ganglion -> Auriculotemporal nerve (CN V3)",
+    "Largest major salivary gland wedged behind the mandibular ramus and overlying the posterior masseter. Traversed by CN VII, retromandibular vein, and external carotid artery.",
+    "IANB COMPLICATION: Over-inserting the needle without bony contact on the medial ramus injects anesthetic into the deep lobe of the parotid gland, causing transient CN VII hemifacial paralysis!"
+  ),
+  ...pairedGland(
+    "parotid_duct",
+    "Parotid Duct (Stensen's Duct)",
+    "Ductus parotideus",
+    "TA2:2939",
+    "FMA:59803",
+    "Excretory duct of Parotid Gland",
+    "Stensen's duct (~5 cm long)",
+    "Pierces the buccinator muscle at a right angle to open opposite the maxillary 2nd molar",
+    "Conducts serous parotid saliva stimulated by CN IX",
+    "Courses horizontally across the superficial surface of the masseter (~1 fingerbreadth below the zygomatic arch) before turning sharply medially to pierce the buccinator.",
+    "Always inspect the parotid papilla opposite the maxillary 2nd molar for clear serous flow; purulent discharge indicates acute suppurative parotitis."
+  ),
+  ...pairedGland(
+    "submandibular_gland",
+    "Submandibular Gland",
+    "Glandula submandibularis",
+    "TA2:2940",
+    "FMA:59792",
+    "Mixed Seromucous (predominantly serous; produces ~65–70% of unstimulated saliva)",
+    "Submandibular duct (Wharton's duct)",
+    "Sublingual caruncle at the base of the lingual frenulum",
+    "CN VII (Chorda tympani) -> Lingual nerve -> Submandibular ganglion",
+    "Walnut-sized salivary gland wrapping around the posterior free border of the mylohyoid muscle, forming superficial (submandibular space) and deep (sublingual space) lobes.",
+    "Most common site (~80–85%) for sialolithiasis (salivary stones) because Wharton's duct is long, travels uphill against gravity, and carries thicker mucin-containing alkaline saliva."
+  ),
+  ...pairedGland(
+    "submandibular_duct",
+    "Submandibular Duct (Wharton's Duct)",
+    "Ductus submandibularis",
+    "TA2:2941",
+    "FMA:59809",
+    "Excretory duct of Submandibular Gland",
+    "Wharton's duct (~5 cm long)",
+    "Sublingual caruncle lateral to the lingual frenulum",
+    "Conducts mixed seromucous saliva driven by CN VII parasympathetic supply",
+    "Runs anteriorly and superiorly in the sublingual space medial to the sublingual gland; famously double-crossed (looped underneath) by the Lingual Nerve (CN V3).",
+    "Remember the surgical relationship: the Lingual Nerve passes lateral -> inferior -> medial to Wharton's duct ('water under the bridge' / 'nerve loops under the duct')."
+  ),
+  ...pairedGland(
+    "sublingual_gland",
+    "Sublingual Gland",
+    "Glandula sublingualis",
+    "TA2:2942",
+    "FMA:59794",
+    "Predominantly Mucous (viscous; ~5% of saliva)",
+    "Multiple minor ducts of Rivinus (+ major duct of Bartholin)",
+    "Sublingual fold (plica sublingualis) along the floor of the mouth",
+    "CN VII (Chorda tympani) -> Lingual nerve -> Submandibular ganglion",
+    "Smallest of the three paired major salivary glands resting directly on the superior surface of the mylohyoid muscle against the sublingual fossa of the mandible.",
+    "Trauma or obstruction of the sublingual ductal system causes a ranula—a bluish, dome-shaped mucocele in the floor of the mouth (which can plunge through the mylohyoid into the neck as a plunging ranula)."
+  ),
+];

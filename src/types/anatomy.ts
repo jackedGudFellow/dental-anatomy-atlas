@@ -4,7 +4,9 @@ export type SystemLayerId =
   | "dentition"
   | "tmj"
   | "nerves"
-  | "muscles";
+  | "muscles"
+  | "vasculature"
+  | "glands";
 
 export type ToothNumberingSystem = "FDI" | "UNIVERSAL" | "PALMER";
 
@@ -19,7 +21,11 @@ export type StructureCategory =
   | "muscle_mastication"
   | "muscle_suprahyoid"
   | "muscle_facial"
-  | "muscle_tongue";
+  | "muscle_tongue"
+  | "muscle_pharynx"
+  | "artery"
+  | "vein"
+  | "gland";
 
 export interface AnatomicalStructure {
   id: string; // Matches exact GLB mesh node ID
@@ -32,10 +38,8 @@ export interface AnatomicalStructure {
   side: "left" | "right" | "midline";
   summary: string;
   clinicalPearl: string;
-  // Optional bone/foramina metadata
   foramina?: string[];
   articulations?: string[];
-  // Optional tooth metadata
   toothMeta?: {
     fdi: number;
     universal: number;
@@ -51,7 +55,6 @@ export interface AnatomicalStructure {
     bloodSupply: string;
     isMandibular: boolean;
   };
-  // Optional nerve metadata
   nerveMeta?: {
     cranialNerve: string;
     modality: "Sensory" | "Motor" | "Mixed (Sensory + Motor)" | "Mixed + Parasympathetic";
@@ -60,14 +63,25 @@ export interface AnatomicalStructure {
     distribution: string;
     branches?: string[];
   };
-  // Optional muscle metadata
   muscleMeta?: {
-    group: "Mastication" | "Suprahyoid" | "Facial Expression" | "Extrinsic Tongue";
+    group: "Mastication" | "Suprahyoid" | "Facial Expression" | "Extrinsic Tongue" | "Pharyngeal";
     origin: string;
     insertion: string;
     action: string;
     innervation: string;
     bloodSupply: string;
+  };
+  vesselMeta?: {
+    kind: "Artery" | "Vein" | "Dural Venous Sinus";
+    parentVessel: string;
+    territory: string;
+    branchesOrTributaries?: string[];
+  };
+  glandMeta?: {
+    secretionType: string;
+    duct: string;
+    oralOpening: string;
+    parasympatheticSupply: string;
   };
 }
 
@@ -76,7 +90,7 @@ export interface DentalLandmarkPin {
   name: string;
   latinName: string;
   boneId: string;
-  position: [number, number, number]; // Three.js coordinates
+  position: [number, number, number];
   transmits: string;
   clinicalRelevance: string;
   category: "foramen" | "landmark" | "fossa" | "tmj";
@@ -90,22 +104,61 @@ export interface AnesthesiaBlock {
   targetNerveIds: string[];
   targetNerveLabel: string;
   bonyLandmark: string;
-  injectionPoint: [number, number, number]; // Three.js coordinates (patient's right/left side)
+  injectionPoint: [number, number, number];
+  needleEntry: [number, number, number]; // Intraoral syringe barrel entry direction for 3D needle trajectory
   anesthetizedToothIds: string[];
   anesthetizedSoftTissue: string;
   needleGauge: string;
   depthMm: string;
   clinicalPearl: string;
+  dangerZone?: {
+    label: string;
+    position: [number, number, number];
+    radius: number;
+    complication: string;
+  };
 }
+
+export interface InfectionSpace {
+  id: string;
+  name: string;
+  shortName: string;
+  severity: "Moderate" | "High" | "Airway Emergency";
+  offendingToothIds: string[];
+  offendingTeethLabel: string;
+  muscleBarrier: string;
+  center: [number, number, number];
+  radii: [number, number, number];
+  spreadPath: Array<[number, number, number]>;
+  clinicalPresentation: string;
+  spreadRisk: string;
+  clinicalPearl: string;
+}
+
+export interface ToothStudioFeature {
+  id: string;
+  label: string;
+  offset: [number, number, number]; // Relative to tooth center
+  description: string;
+}
+
+export type QuizCategory =
+  | "All"
+  | "Osteology"
+  | "Dentition"
+  | "Innervation"
+  | "Musculature"
+  | "Anesthesia"
+  | "Vascular & Glands";
 
 export interface QuizQuestion {
   id: string;
   prompt: string;
   hint: string;
   targetType: "mesh" | "landmark";
-  acceptedIds: string[]; // Accepts either left/right or specific tooth ID
+  acceptedIds: string[];
   explanation: string;
-  category: "Osteology" | "Dentition" | "Innervation" | "Musculature" | "Anesthesia";
+  category: Exclude<QuizCategory, "All">;
   recommendedPreset?: CameraPresetId;
   recommendedLayers?: Partial<Record<SystemLayerId, { visible: boolean; opacity: number }>>;
 }
@@ -119,4 +172,13 @@ export type CameraPresetId =
   | "inferior"
   | "intraoral"
   | "infratemporal"
-  | "tmj";
+  | "tmj"
+  | "radiograph";
+
+export type StudyModeId =
+  | "explore"
+  | "xray"
+  | "radiograph"
+  | "anesthesia"
+  | "infections"
+  | "quiz";

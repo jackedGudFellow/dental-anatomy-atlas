@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Search,
-  Sparkles,
   RotateCcw,
   Info,
   X,
@@ -11,31 +10,27 @@ import {
   PanelLeft,
   PanelRight,
   Grid3x3,
+  Share2,
+  Check,
 } from "lucide-react";
 import { useAtlasStore } from "@/store/atlasStore";
 import { formatToothCode, searchAnatomy } from "@/data/anatomy";
 import type { AnatomicalStructure, ToothNumberingSystem } from "@/types/anatomy";
-import manifestJson from "../../../public/models/export_manifest.json";
-
-const NODE_CENTERS = manifestJson.nodes as unknown as Record<
-  string,
-  { center: [number, number, number] }
->;
 
 export function TopBar() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const numberingSystem = useAtlasStore((s) => s.numberingSystem);
   const setNumberingSystem = useAtlasStore((s) => s.setNumberingSystem);
-  const xrayBoneMode = useAtlasStore((s) => s.xrayBoneMode);
-  const setXrayBoneMode = useAtlasStore((s) => s.setXrayBoneMode);
   const resetVisibility = useAtlasStore((s) => s.resetVisibility);
   const applyPreset = useAtlasStore((s) => s.applyPreset);
-  const selectStructure = useAtlasStore((s) => s.selectStructure);
-  const setLayerVisible = useAtlasStore((s) => s.setLayerVisible);
-  const flyCameraTo = useAtlasStore((s) => s.flyCameraTo);
+  const focusStructure = useAtlasStore((s) => s.focusStructure);
   const setShowCreditsModal = useAtlasStore((s) => s.setShowCreditsModal);
+  const hydrateFromUrl = useAtlasStore((s) => s.hydrateFromUrl);
+  const buildShareUrl = useAtlasStore((s) => s.buildShareUrl);
+  const loadPersistedWeakIds = useAtlasStore((s) => s.loadPersistedWeakIds);
 
   const leftPanelOpen = useAtlasStore((s) => s.leftPanelOpen);
   const setLeftPanelOpen = useAtlasStore((s) => s.setLeftPanelOpen);
@@ -43,6 +38,12 @@ export function TopBar() {
   const setRightPanelOpen = useAtlasStore((s) => s.setRightPanelOpen);
   const odontogramOpen = useAtlasStore((s) => s.odontogramOpen);
   const setOdontogramOpen = useAtlasStore((s) => s.setOdontogramOpen);
+
+  // Hydrate shared URL state & localStorage spaced-repetition weak list on initial load
+  useEffect(() => {
+    loadPersistedWeakIds();
+    hydrateFromUrl();
+  }, [hydrateFromUrl, loadPersistedWeakIds]);
 
   // Global keyboard shortcuts (X = X-Ray, I = Isolate, H = Hide, R = Reset, Esc = Close/Clear)
   useEffect(() => {
@@ -65,6 +66,7 @@ export function TopBar() {
       } else if (key === "escape") {
         if (st.toothCutawayId) st.setToothCutawayId(null);
         else if (st.showCreditsModal) st.setShowCreditsModal(false);
+        else if (st.toothStudioId) st.exitToothStudio();
         else if (st.isolatedId) st.toggleIsolate(st.isolatedId);
       }
     };
@@ -75,32 +77,36 @@ export function TopBar() {
   const results = useMemo(() => searchAnatomy(query), [query]);
 
   const handlePickResult = (item: AnatomicalStructure) => {
-    setLayerVisible(item.module, true);
-    selectStructure(item.id);
-    setRightPanelOpen(true);
-    const meta = NODE_CENTERS[item.id];
-    if (meta) {
-      const [x, y, z] = meta.center;
-      const dist = item.category === "tooth" ? 1.55 : 2.3;
-      const dirX = x === 0 ? 0.35 : Math.sign(x) * 0.65;
-      const dirZ = z < -0.25 ? -0.9 : 0.95;
-      flyCameraTo([x + dirX * dist, y + 0.2, z + dirZ * dist], [x, y, z]);
-    }
+    focusStructure(item.id);
     setQuery("");
     setFocused(false);
   };
 
+  const handleCopyShareLink = async () => {
+    const shareUrl = buildShareUrl();
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.history.replaceState(null, "", shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   return (
-    <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-[#0b111c]/95 px-3 backdrop-blur-md sm:gap-3 sm:px-4">
+    <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-[#090e18]/95 px-3 backdrop-blur-xl sm:gap-3 sm:px-4">
       {/* Left Toggle + Brand */}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => setLeftPanelOpen(!leftPanelOpen)}
-          className={`rounded-lg border p-1.5 transition ${
+          className={`rounded-lg border p-1.5 transition-all ${
             leftPanelOpen
               ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-              : "border-slate-700/70 bg-slate-900/90 text-slate-400 hover:text-white"
+              : "border-slate-800 bg-slate-900/90 text-slate-400 hover:border-slate-700 hover:text-white"
           }`}
           title="Toggle Controls Sidebar"
         >
@@ -108,20 +114,20 @@ export function TopBar() {
         </button>
 
         <div className="flex items-center gap-2">
-          <div className="hidden h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 ring-1 ring-sky-400/40 sm:flex">
-            <Bone className="h-4 w-4 text-sky-400" />
+          <div className="hidden h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/25 to-emerald-500/20 ring-1 ring-sky-400/40 sm:flex">
+            <Bone className="h-4 w-4 text-sky-300" />
           </div>
           <div className="leading-tight">
             <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold tracking-tight text-slate-100">
+              <h1 className="text-sm font-bold tracking-tight text-slate-50">
                 DentAtlas 3D
               </h1>
               <span className="hidden rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300 ring-1 ring-emerald-400/30 xl:inline">
-                Z-Anatomy TA2
+                243 Structures
               </span>
             </div>
-            <p className="hidden text-[11px] text-slate-400 lg:block">
-              Head, Neck & Dental Anatomy Atlas
+            <p className="hidden text-[10px] text-slate-400 lg:block">
+              Clinical Dental & Head-Neck Atlas
             </p>
           </div>
         </div>
@@ -136,8 +142,8 @@ export function TopBar() {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 180)}
-          placeholder="Search bone, tooth (FDI 26 / #14), nerve, muscle..."
-          className="w-full rounded-lg border border-slate-700/70 bg-slate-900/90 py-1.5 pl-9 pr-8 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none focus:ring-1 focus:ring-sky-400/40"
+          placeholder="Search 243 bones, teeth (26 / #14), nerves, vessels, glands..."
+          className="w-full rounded-xl border border-slate-700/70 bg-slate-900/80 py-1.5 pl-9 pr-8 text-xs text-slate-100 placeholder:text-slate-500 transition focus:border-sky-400/60 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-400/20"
         />
         {query && (
           <button
@@ -184,10 +190,10 @@ export function TopBar() {
       </div>
 
       {/* Right Toolbar */}
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex items-center gap-1.5">
         {/* Tooth Numbering System Switch */}
         <div
-          className="hidden items-center rounded-lg border border-slate-700/70 bg-slate-900/90 p-0.5 lg:flex"
+          className="hidden items-center rounded-xl border border-slate-800 bg-slate-900/90 p-0.5 lg:flex"
           title="Global Tooth Numbering System"
         >
           {(["FDI", "UNIVERSAL", "PALMER"] as ToothNumberingSystem[]).map((sys) => (
@@ -195,7 +201,7 @@ export function TopBar() {
               key={sys}
               type="button"
               onClick={() => setNumberingSystem(sys)}
-              className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
+              className={`rounded-lg px-2 py-1 text-[11px] font-medium transition ${
                 numberingSystem === sys
                   ? "bg-sky-500/25 text-sky-200 ring-1 ring-sky-400/40"
                   : "text-slate-400 hover:text-slate-200"
@@ -210,30 +216,30 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setOdontogramOpen(!odontogramOpen)}
-          className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:px-2.5 ${
+          className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
             odontogramOpen
               ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
-              : "border-slate-700/70 bg-slate-900/90 text-slate-300 hover:border-slate-600"
+              : "border-slate-800 bg-slate-900/90 text-slate-300 hover:border-slate-700 hover:text-white"
           }`}
           title="Toggle Interactive 32-Tooth Dental Chart (Odontogram)"
         >
           <Grid3x3 className="h-3.5 w-3.5" />
-          <span className="hidden md:inline">Chart</span>
+          <span className="hidden md:inline">Teeth Chart</span>
         </button>
 
-        {/* X-Ray Bone Quick Toggle (Shortcut: X) */}
+        {/* Shareable Study Link */}
         <button
           type="button"
-          onClick={() => setXrayBoneMode(!xrayBoneMode)}
-          className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-medium transition sm:px-2.5 ${
-            xrayBoneMode
-              ? "border-sky-400/60 bg-sky-500/20 text-sky-200 shadow-sm shadow-sky-500/20"
-              : "border-slate-700/70 bg-slate-900/90 text-slate-300 hover:border-slate-600"
+          onClick={handleCopyShareLink}
+          className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
+            copied
+              ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200"
+              : "border-slate-800 bg-slate-900/90 text-slate-300 hover:border-slate-700 hover:text-white"
           }`}
-          title="Toggle Fresnel X-Ray Bone Mode (Shortcut: X)"
+          title="Copy Shareable Study Link (preserves current view, X-Ray, block & focus)"
         >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">X-Ray</span>
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+          <span className="hidden xl:inline">{copied ? "Copied!" : "Share"}</span>
         </button>
 
         {/* Reset (Shortcut: R) */}
@@ -243,17 +249,17 @@ export function TopBar() {
             resetVisibility();
             applyPreset("anterior");
           }}
-          className="flex items-center gap-1 rounded-lg border border-slate-700/70 bg-slate-900/90 p-1.5 text-xs text-slate-300 transition hover:border-slate-600 hover:text-white sm:px-2"
-          title="Reset Layers & Camera (Shortcut: R)"
+          className="flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 p-1.5 text-slate-300 transition hover:border-slate-700 hover:text-white"
+          title="Reset All Layers & Camera (Shortcut: R)"
         >
           <RotateCcw className="h-3.5 w-3.5" />
         </button>
 
-        {/* Attribution / Credits */}
+        {/* Attribution / Shortcuts */}
         <button
           type="button"
           onClick={() => setShowCreditsModal(true)}
-          className="hidden items-center justify-center rounded-lg border border-slate-700/70 bg-slate-900/90 p-1.5 text-slate-400 transition hover:border-slate-600 hover:text-sky-300 sm:flex"
+          className="hidden items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 p-1.5 text-slate-400 transition hover:border-slate-700 hover:text-sky-300 sm:flex"
           title="CC BY-SA 4.0 Attribution & Shortcuts"
         >
           <Info className="h-4 w-4" />
@@ -263,10 +269,10 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setRightPanelOpen(!rightPanelOpen)}
-          className={`rounded-lg border p-1.5 transition ${
+          className={`rounded-xl border p-1.5 transition-all ${
             rightPanelOpen
               ? "border-sky-500/40 bg-sky-500/15 text-sky-300"
-              : "border-slate-700/70 bg-slate-900/90 text-slate-400 hover:text-white"
+              : "border-slate-800 bg-slate-900/90 text-slate-400 hover:border-slate-700 hover:text-white"
           }`}
           title="Toggle Clinical Anatomy Inspector"
         >

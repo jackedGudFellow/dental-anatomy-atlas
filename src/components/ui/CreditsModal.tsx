@@ -28,7 +28,8 @@ export function CreditsModal() {
 
         <div className="mt-4 space-y-3 text-xs leading-relaxed text-slate-300">
           <p>
-            All 155 3D craniofacial, dental, TMJ, cranial nerve, and musculature meshes in{" "}
+            All 243 3D craniofacial, dental, TMJ, cranial nerve, vasculature, salivary
+            gland, and musculature meshes in{" "}
             <strong className="text-slate-100">DentAtlas 3D</strong> are exported directly
             from medically validated open-source anatomical datasets via our reproducible
             Blender pipeline (<code>scripts/export_z_anatomy.py</code>):

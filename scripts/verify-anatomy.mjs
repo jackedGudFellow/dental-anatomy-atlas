@@ -7,7 +7,7 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
 const manifestIds = new Set(Object.keys(manifest.nodes));
 
 const anatomyDir = path.join(root, "src", "data", "anatomy");
-const files = ["bones.ts", "teeth.ts", "nerves.ts", "muscles.ts"];
+const files = ["bones.ts", "teeth.ts", "nerves.ts", "muscles.ts", "vasculature.ts", "glands.ts"];
 
 const declaredIds = new Set();
 const emptyFieldErrors = [];
@@ -20,7 +20,7 @@ for (const file of files) {
   for (const m of src.matchAll(/\bid:\s*"([a-z0-9_]+)"/g)) {
     declaredIds.add(m[1]);
   }
-  for (const m of src.matchAll(/\bpaired(?:Nerve|Muscle)?\(\s*"([a-z0-9_]+)"/g)) {
+  for (const m of src.matchAll(/\bpaired(?:Nerve|Muscle|Vessel|Gland)?\(\s*"([a-z0-9_]+)"/g)) {
     declaredIds.add(`${m[1]}_l`);
     declaredIds.add(`${m[1]}_r`);
   }

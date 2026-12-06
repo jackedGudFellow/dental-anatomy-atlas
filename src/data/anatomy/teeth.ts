@@ -390,3 +390,145 @@ export const TOOTH_CUTAWAY_LAYERS: ToothHistologyLayer[] = [
       "Working length in root canal therapy terminates at the apical constriction (~0.5–1.0 mm short of the radiographic apex).",
   },
 ];
+
+import type { ToothStudioFeature } from "@/types/anatomy";
+
+/**
+ * Returns anatomically accurate 3D morphology pins (relative to tooth center)
+ * for the Single-Tooth 3D Morphology Studio mode.
+ */
+export function getToothStudioFeatures(tooth: AnatomicalStructure): ToothStudioFeature[] {
+  const m = tooth.toothMeta;
+  if (!m) return [];
+  const isMax = m.arch === "maxillary";
+  const signY = isMax ? -1 : 1; // Crown faces -Y for maxillary, +Y for mandibular
+  const lingualZ = -0.055;
+  const buccalZ = 0.055;
+
+  if (m.toothClass === "molar") {
+    return [
+      {
+        id: "f_occlusal",
+        label: isMax ? "Oblique Ridge & Central Fossa" : "Central Groove & 5-Cusp Table",
+        offset: [0, signY * 0.095, 0],
+        description: isMax
+          ? "Diagonal ridge running from mesiopalatal to distobuccal cusp—hallmark of maxillary molars."
+          : "Broad functional occlusal table (5 cusps on 1st molar, cruciform 4 cusps on 2nd molar).",
+      },
+      {
+        id: "f_lingual",
+        label: isMax && (m.fdi === 16 || m.fdi === 26) ? "Cusp of Carabelli (MP)" : isMax ? "Palatal Cusp & Root" : "Lingual Cusps",
+        offset: [0, signY * 0.05, lingualZ],
+        description: isMax
+          ? "Non-functional or fifth supplemental cusp on the mesiopalatal surface; largest palatal root."
+          : "Sharper, slightly taller lingual cusps guiding lateral excursive contacts.",
+      },
+      {
+        id: "f_buccal",
+        label: "Buccal Developmental Groove",
+        offset: [0, signY * 0.04, buccalZ],
+        description: "Separates mesiobuccal and distobuccal cusps; common pit-and-fissure caries site.",
+      },
+      {
+        id: "f_furcation",
+        label: isMax ? "Root Trifurcation (MB / DB / Palatal)" : "Root Bifurcation (Mesial / Distal)",
+        offset: [0, -signY * 0.03, 0],
+        description: m.rootDescription,
+      },
+      {
+        id: "f_apex",
+        label: "Apical Foramina",
+        offset: [0, -signY * 0.105, 0],
+        description: `Canal anatomy: ${m.canals}. Innervation: ${m.innervation}.`,
+      },
+    ];
+  }
+
+  if (m.toothClass === "premolar") {
+    return [
+      {
+        id: "f_buccal_cusp",
+        label: "Buccal Cusp Tip",
+        offset: [0, signY * 0.095, buccalZ * 0.7],
+        description: "Prominent functional cusp aligned with adjacent canine and molar buccal cusps.",
+      },
+      {
+        id: "f_lingual_cusp",
+        label: isMax ? "Palatal Cusp (Offset Mesially)" : "Lingual Cusp (Y/H Groove)",
+        offset: [0, signY * 0.08, lingualZ * 0.7],
+        description: isMax
+          ? "Shorter palatal cusp offset slightly mesially; maxillary 1st premolar features a mesial marginal groove."
+          : "Mandibular 1st premolar has a small non-functional lingual cusp; 2nd premolar often has 2 lingual cusps.",
+      },
+      {
+        id: "f_cervical",
+        label: "Cervical Line (CEJ) & Concavity",
+        offset: [0.04, 0, 0],
+        description: m.rootDescription,
+      },
+      {
+        id: "f_apex",
+        label: "Root Apex",
+        offset: [0, -signY * 0.11, 0],
+        description: `Canal anatomy: ${m.canals}. Innervation: ${m.innervation}.`,
+      },
+    ];
+  }
+
+  if (m.toothClass === "canine") {
+    return [
+      {
+        id: "f_cusp",
+        label: "Pointed Cusp Tip (Canine Guidance)",
+        offset: [0, signY * 0.115, 0.015],
+        description: "Drives canine-protected occlusion during lateral jaw excursions.",
+      },
+      {
+        id: "f_labial",
+        label: "Labial Ridge",
+        offset: [0, signY * 0.04, buccalZ],
+        description: "Prominent vertical enamel ridge reinforcing the cornerstone of the dental arch.",
+      },
+      {
+        id: "f_cingulum",
+        label: "Lingual Ridge & Cingulum",
+        offset: [0, signY * 0.02, lingualZ],
+        description: "Divides the lingual surface into distinct mesial and distal lingual fossae.",
+      },
+      {
+        id: "f_apex",
+        label: "Long Conical Root Apex",
+        offset: [0, -signY * 0.135, 0],
+        description: m.rootDescription,
+      },
+    ];
+  }
+
+  // Incisors
+  return [
+    {
+      id: "f_incisal",
+      label: "Incisal Edge (Biting Ridge)",
+      offset: [0, signY * 0.105, 0.01],
+      description: "Sharp shearing edge for incising food; bears 3 mamelons upon eruption.",
+    },
+    {
+      id: "f_cingulum",
+      label: "Cingulum & Lingual Fossa",
+      offset: [0, signY * 0.02, lingualZ],
+      description: "Convex cervical third on the palatal/lingual aspect framed by mesial & distal marginal ridges.",
+    },
+    {
+      id: "f_cej",
+      label: "Cementoenamel Junction (CEJ)",
+      offset: [0, -signY * 0.01, buccalZ * 0.8],
+      description: "Curves strongly incisally on the mesial aspect of anterior teeth.",
+    },
+    {
+      id: "f_apex",
+      label: "Root Apex & Apical Foramen",
+      offset: [0, -signY * 0.115, 0],
+      description: `Canal anatomy: ${m.canals}. Innervation: ${m.innervation}.`,
+    },
+  ];
+}

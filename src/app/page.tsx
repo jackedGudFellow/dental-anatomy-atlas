@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { TopBar } from "@/components/ui/TopBar";
 import { LeftControlPanel } from "@/components/ui/LeftControlPanel";
 import { RightInspectorDrawer } from "@/components/ui/RightInspectorDrawer";
+import { StudyModeRail } from "@/components/ui/StudyModeRail";
 import { CameraPresetBar } from "@/components/ui/CameraPresetBar";
 import { OdontogramBar } from "@/components/ui/OdontogramBar";
 import { ToothCutawayModal } from "@/components/ui/ToothCutawayModal";
@@ -35,6 +36,7 @@ export default function HomePage() {
 
         <main className="relative min-w-0 flex-1">
           <AtlasCanvas />
+          <StudyModeRail />
           <OdontogramBar />
           <CameraPresetBar />
         </main>
