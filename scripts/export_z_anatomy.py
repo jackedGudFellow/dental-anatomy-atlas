@@ -679,3 +679,7 @@ manifest_path = os.path.join(OUT_DIR, "export_manifest.json")
 with open(manifest_path, "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=2)
 print(f"[DONE] Wrote manifest to {manifest_path} ({len(manifest['nodes'])} total anatomical nodes)")
+
+# Run Wheeler's Dental Anatomy millimeter calibration on all 32 permanent teeth
+import runpy
+runpy.run_path(os.path.join(PROJECT_ROOT, "scripts", "calibrate_dentition.py"))

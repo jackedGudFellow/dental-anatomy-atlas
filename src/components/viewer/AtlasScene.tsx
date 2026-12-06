@@ -530,8 +530,9 @@ function LandmarkPinsOverlay() {
 
         return (
           <group key={pin.id} position={pin.position}>
+            {/* Invisible generous 44px-equivalent touch hit sphere for effortless finger taps on iPhone & iPad */}
             <mesh
-              renderOrder={quizActive || isQuizReveal ? 12 : 2}
+              renderOrder={quizActive || isQuizReveal ? 13 : 3}
               onClick={(e) => {
                 e.stopPropagation();
                 selectLandmark(pin.id);
@@ -547,6 +548,12 @@ function LandmarkPinsOverlay() {
                 document.body.style.cursor = "auto";
               }}
             >
+              <sphereGeometry args={[0.058, 12, 12]} />
+              <meshBasicMaterial transparent opacity={0} depthWrite={false} depthTest={false} />
+            </mesh>
+
+            {/* Visible crisp anatomical pin */}
+            <mesh renderOrder={quizActive || isQuizReveal ? 12 : 2}>
               <sphereGeometry args={[radius, 16, 16]} />
               <meshStandardMaterial
                 color={
@@ -844,8 +851,20 @@ function ToothStudioOverlay() {
 
 function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const cameraFlight = useAtlasStore((s) => s.cameraFlight);
+
+  // Automatically widen vertical FOV on narrow portrait phones/iPads so the skull never clips horizontally
+  useEffect(() => {
+    const persp = camera as THREE.PerspectiveCamera;
+    if (!persp.isPerspectiveCamera) return;
+    const aspect = size.width / Math.max(1, size.height);
+    const targetFov = aspect < 0.65 ? 52 : aspect < 0.9 ? 45 : 38;
+    if (Math.abs(persp.fov - targetFov) > 0.5) {
+      persp.fov = targetFov;
+      persp.updateProjectionMatrix();
+    }
+  }, [camera, size.width, size.height]);
 
   const animRef = useRef<{
     active: boolean;
@@ -887,8 +906,15 @@ function CameraRig() {
       makeDefault
       enableDamping
       dampingFactor={0.07}
+      rotateSpeed={0.85}
+      zoomSpeed={0.95}
+      panSpeed={0.85}
       minDistance={0.42}
       maxDistance={7.5}
+      touches={{
+        ONE: THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN,
+      }}
       target={[0, -0.05, 0]}
       onStart={() => {
         animRef.current.active = false;

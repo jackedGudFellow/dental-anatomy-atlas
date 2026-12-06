@@ -4,12 +4,7 @@ import React from "react";
 import { X } from "lucide-react";
 import { useAtlasStore } from "@/store/atlasStore";
 import { ANESTHESIA_BLOCKS, STRUCTURE_BY_ID } from "@/data/anatomy";
-import manifestJson from "../../../public/models/export_manifest.json";
-
-const NODE_CENTERS = manifestJson.nodes as unknown as Record<
-  string,
-  { center: [number, number, number] }
->;
+import type { ToothNumberingSystem } from "@/types/anatomy";
 
 const UPPER_ARCH_FDI = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
 const LOWER_ARCH_FDI = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
@@ -19,35 +14,20 @@ export function OdontogramBar() {
   const setOpen = useAtlasStore((s) => s.setOdontogramOpen);
   const selectedId = useAtlasStore((s) => s.selectedId);
   const numberingSystem = useAtlasStore((s) => s.numberingSystem);
+  const setNumberingSystem = useAtlasStore((s) => s.setNumberingSystem);
   const activeBlockId = useAtlasStore((s) => s.activeAnesthesiaBlockId);
-  const selectStructure = useAtlasStore((s) => s.selectStructure);
-  const setLayerVisible = useAtlasStore((s) => s.setLayerVisible);
-  const setRightPanelOpen = useAtlasStore((s) => s.setRightPanelOpen);
-  const flyCameraTo = useAtlasStore((s) => s.flyCameraTo);
+  const focusStructure = useAtlasStore((s) => s.focusStructure);
 
   if (!open) return null;
 
   const activeBlock = ANESTHESIA_BLOCKS.find((b) => b.id === activeBlockId);
 
-  const handleSelectTooth = (fdi: number) => {
-    const id = `tooth_${fdi}`;
-    setLayerVisible("dentition", true);
-    selectStructure(id);
-    setRightPanelOpen(true);
-    const meta = NODE_CENTERS[id];
-    if (meta) {
-      const [x, y, z] = meta.center;
-      const sideSign = x === 0 ? 0.2 : Math.sign(x) * 0.55;
-      flyCameraTo([x + sideSign * 1.4, y + 0.12, z + 1.45], [x, y, z]);
-    }
-  };
-
   const renderRow = (fdiList: number[], label: string) => (
     <div className="flex items-center gap-1.5">
-      <span className="w-12 shrink-0 text-[10px] font-semibold uppercase text-slate-400">
+      <span className="w-11 shrink-0 text-[10px] font-semibold uppercase text-slate-400">
         {label}
       </span>
-      <div className="flex flex-1 items-center gap-0.5 overflow-x-auto">
+      <div className="no-scrollbar flex flex-1 items-center gap-1 overflow-x-auto py-0.5">
         {fdiList.map((fdi, idx) => {
           const id = `tooth_${fdi}`;
           const tooth = STRUCTURE_BY_ID[id];
@@ -66,14 +46,14 @@ export function OdontogramBar() {
               {idx === 8 && <div className="mx-1 h-6 w-px shrink-0 bg-slate-600/80" />}
               <button
                 type="button"
-                onClick={() => handleSelectTooth(fdi)}
-                title={`${tooth.name} (FDI ${tooth.toothMeta.fdi} / #${tooth.toothMeta.universal})`}
-                className={`flex h-7 min-w-[26px] flex-1 items-center justify-center rounded text-[10px] font-mono font-semibold transition ${
+                onClick={() => focusStructure(id)}
+                title={`${tooth.name} (${tooth.toothMeta.dimensionsMm.overallLength}mm)`}
+                className={`flex h-8 min-w-[32px] flex-1 items-center justify-center rounded-lg text-[11px] font-mono font-bold transition sm:min-w-[28px] ${
                   isSelected
                     ? "bg-sky-500 text-slate-950 shadow-sm shadow-sky-400/50"
                     : isNumb
                     ? "bg-emerald-500/25 text-emerald-200 ring-1 ring-emerald-400/50"
-                    : "bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white"
+                    : "bg-slate-800/90 text-slate-200 active:bg-sky-500/30 hover:bg-slate-700 hover:text-white"
                 }`}
               >
                 {displayCode}
@@ -86,25 +66,34 @@ export function OdontogramBar() {
   );
 
   return (
-    <div className="pointer-events-auto absolute left-1/2 top-3 z-20 w-[94%] max-w-2xl -translate-x-1/2 rounded-2xl border border-slate-700/80 bg-slate-950/92 p-3 shadow-2xl backdrop-blur-md">
-      <div className="mb-2 flex items-center justify-between">
+    <div className="pointer-events-auto absolute inset-x-2.5 top-2.5 z-20 mx-auto max-w-2xl rounded-2xl border border-slate-700/80 bg-slate-950/95 p-3 shadow-2xl backdrop-blur-xl sm:inset-x-auto sm:left-1/2 sm:w-[94%] sm:-translate-x-1/2">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[11px]">
-          <span className="font-semibold text-slate-100">
-            Interactive 32-Tooth Odontogram
-          </span>
-          <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-sky-300">
-            {numberingSystem}
-          </span>
-          <span className="hidden text-[10px] text-slate-400 sm:inline">
-            Patient Right ← | → Patient Left
-          </span>
+          <span className="font-semibold text-slate-100">32-Tooth Chart</span>
+          {/* Built-in numbering switch right on the chart for iPhones & iPads! */}
+          <div className="flex items-center rounded-lg border border-slate-800 bg-slate-900 p-0.5">
+            {(["FDI", "UNIVERSAL", "PALMER"] as ToothNumberingSystem[]).map((sys) => (
+              <button
+                key={sys}
+                type="button"
+                onClick={() => setNumberingSystem(sys)}
+                className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                  numberingSystem === sys
+                    ? "bg-sky-500/25 text-sky-200"
+                    : "text-slate-400"
+                }`}
+              >
+                {sys === "UNIVERSAL" ? "Univ" : sys}
+              </button>
+            ))}
+          </div>
         </div>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
       <div className="space-y-1.5">

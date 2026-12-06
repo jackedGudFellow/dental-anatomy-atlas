@@ -79,6 +79,13 @@ function LiveProgressOverlay() {
 
 export function AtlasCanvas() {
   const [contextLost, setContextLost] = useState(false);
+  const [maxDpr, setMaxDpr] = useState<number>(2);
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setMaxDpr(1.75);
+    }
+  }, []);
 
   const hoveredId = useAtlasStore((s) => s.hoveredId);
   const hoveredLandmarkId = useAtlasStore((s) => s.hoveredLandmarkId);
@@ -100,10 +107,10 @@ export function AtlasCanvas() {
 
   return (
     <WebGLErrorBoundary>
-      <div className="relative h-full w-full overflow-hidden bg-[#070b12]">
+      <div className="relative h-full w-full touch-none select-none overflow-hidden bg-[#070b12]">
         <Canvas
           shadows
-          dpr={[1, 2]}
+          dpr={[1, maxDpr]}
           camera={{ position: [0, 0.05, 3.6], fov: 38, near: 0.05, far: 40 }}
           gl={{
             antialias: true,

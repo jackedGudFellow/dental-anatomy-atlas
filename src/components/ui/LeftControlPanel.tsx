@@ -43,6 +43,7 @@ export function LeftControlPanel() {
   const activeTab = useAtlasStore((s) => s.activeLeftTab);
   const setActiveTab = useAtlasStore((s) => s.setActiveLeftTab);
   const leftPanelOpen = useAtlasStore((s) => s.leftPanelOpen);
+  const setLeftPanelOpen = useAtlasStore((s) => s.setLeftPanelOpen);
   const numberingSystem = useAtlasStore((s) => s.numberingSystem);
   const setNumberingSystem = useAtlasStore((s) => s.setNumberingSystem);
 
@@ -135,9 +136,29 @@ export function LeftControlPanel() {
   ];
 
   return (
-    <aside className="absolute bottom-0 left-0 top-0 z-20 flex h-full w-76 shrink-0 flex-col border-r border-slate-800/80 bg-[#090e18]/94 backdrop-blur-xl md:relative lg:w-80">
-      {/* Smooth 5-Tab Bar */}
-      <div className="grid grid-cols-5 gap-0.5 border-b border-slate-800/80 p-1.5">
+    <>
+      {/* Mobile tap-to-dismiss backdrop */}
+      <div
+        className="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px] md:hidden"
+        onClick={() => setLeftPanelOpen(false)}
+      />
+
+      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[78dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-76 md:rounded-none md:border-r md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 lg:w-80">
+        {/* iOS Bottom Sheet Handle + Close Header on Phones */}
+        <div className="flex items-center justify-between px-4 pb-1 pt-2.5 md:hidden">
+          <div className="h-1.5 w-10 rounded-full bg-slate-700" />
+          <span className="text-xs font-bold text-slate-200">Atlas Tools & Layers</span>
+          <button
+            type="button"
+            onClick={() => setLeftPanelOpen(false)}
+            className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-sky-300"
+          >
+            Done
+          </button>
+        </div>
+
+        {/* Smooth 5-Tab Bar */}
+        <div className="grid grid-cols-5 gap-0.5 border-b border-slate-800/80 p-1.5">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -969,6 +990,7 @@ export function LeftControlPanel() {
           </div>
         )}
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

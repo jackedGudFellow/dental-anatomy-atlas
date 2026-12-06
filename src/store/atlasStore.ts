@@ -127,6 +127,7 @@ interface AtlasStore {
   setLeftPanelOpen: (open: boolean) => void;
   setRightPanelOpen: (open: boolean) => void;
   setOdontogramOpen: (open: boolean) => void;
+  initResponsiveLayout: (width: number) => void;
 
   setStudyMode: (mode: StudyModeId) => void;
   applyStudyPreset: (presetId: string) => void;
@@ -310,9 +311,30 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
       layers: { ...DEFAULT_LAYERS },
     }),
 
-  setLeftPanelOpen: (open) => set({ leftPanelOpen: open }),
-  setRightPanelOpen: (open) => set({ rightPanelOpen: open }),
+  setLeftPanelOpen: (open) => {
+    const isCompact = typeof window !== "undefined" && window.innerWidth < 1180;
+    set((s) => ({
+      leftPanelOpen: open,
+      rightPanelOpen: open && isCompact ? false : s.rightPanelOpen,
+    }));
+  },
+  setRightPanelOpen: (open) => {
+    const isCompact = typeof window !== "undefined" && window.innerWidth < 1180;
+    set((s) => ({
+      rightPanelOpen: open,
+      leftPanelOpen: open && isCompact ? false : s.leftPanelOpen,
+    }));
+  },
   setOdontogramOpen: (open) => set({ odontogramOpen: open }),
+  initResponsiveLayout: (width) => {
+    if (width < 768) {
+      set({ leftPanelOpen: false, rightPanelOpen: false });
+    } else if (width < 1180) {
+      set({ leftPanelOpen: true, rightPanelOpen: false });
+    } else {
+      set({ leftPanelOpen: true, rightPanelOpen: true });
+    }
+  },
 
   setStudyMode: (mode) => {
     const state = get();
@@ -546,7 +568,13 @@ export const useAtlasStore = create<AtlasStore>((set, get) => ({
     if (!item) return;
     get().setLayerVisible(item.module, true);
     get().selectStructure(id);
-    set({ rightPanelOpen: true });
+    const isPhone = typeof window !== "undefined" && window.innerWidth < 768;
+    const isCompact = typeof window !== "undefined" && window.innerWidth < 1180;
+    set((s) => ({
+      odontogramOpen: isPhone ? false : s.odontogramOpen,
+      rightPanelOpen: isPhone ? false : true,
+      leftPanelOpen: !isPhone && isCompact ? false : s.leftPanelOpen,
+    }));
     const meta = NODE_CENTERS[id];
     if (meta) {
       const [x, y, z] = meta.center;

@@ -20,7 +20,7 @@
     "dentition": {
       "file": "/models/dentition.glb",
       "nodeCount": 34,
-      "sizeKB": 269.5
+      "sizeKB": 271.6
     },
     "tmj": {
       "file": "/models/tmj.glb",
@@ -293,9 +293,9 @@
       "module": "dentition",
       "sourceName": "Upper medial incisor.r",
       "center": [
-        -0.0445,
-        -0.3583,
-        0.6191
+        -0.0435,
+        -0.3604,
+        0.6198
       ],
       "triangles": 1368
     },
@@ -303,9 +303,9 @@
       "module": "dentition",
       "sourceName": "Upper lateral incisor.r",
       "center": [
-        -0.1119,
-        -0.3531,
-        0.5963
+        -0.1032,
+        -0.3594,
+        0.5998
       ],
       "triangles": 1412
     },
@@ -314,8 +314,8 @@
       "sourceName": "Upper canine.r",
       "center": [
         -0.1708,
-        -0.3259,
-        0.5641
+        -0.3306,
+        0.5634
       ],
       "triangles": 1434
     },
@@ -323,9 +323,9 @@
       "module": "dentition",
       "sourceName": "Upper first premolar.r",
       "center": [
-        -0.2006,
-        -0.3242,
-        0.4884
+        -0.2007,
+        -0.3308,
+        0.4881
       ],
       "triangles": 1651
     },
@@ -333,9 +333,9 @@
       "module": "dentition",
       "sourceName": "Upper second premolar.r",
       "center": [
-        -0.2308,
-        -0.3266,
-        0.4285
+        -0.2305,
+        -0.3302,
+        0.4284
       ],
       "triangles": 1511
     },
@@ -344,7 +344,7 @@
       "sourceName": "Upper first molar tooth.r",
       "center": [
         -0.2416,
-        -0.3131,
+        -0.3164,
         0.3414
       ],
       "triangles": 2168
@@ -354,8 +354,8 @@
       "sourceName": "Upper second molar tooth.r",
       "center": [
         -0.2368,
-        -0.2875,
-        0.2568
+        -0.2913,
+        0.2561
       ],
       "triangles": 1843
     },
@@ -363,9 +363,9 @@
       "module": "dentition",
       "sourceName": "Upper medial incisor.l",
       "center": [
-        0.0445,
-        -0.3583,
-        0.6191
+        0.0435,
+        -0.3604,
+        0.6198
       ],
       "triangles": 1368
     },
@@ -373,9 +373,9 @@
       "module": "dentition",
       "sourceName": "Upper lateral incisor.l",
       "center": [
-        0.1119,
-        -0.3531,
-        0.5963
+        0.1032,
+        -0.3594,
+        0.5998
       ],
       "triangles": 1412
     },
@@ -384,8 +384,8 @@
       "sourceName": "Upper canine.l",
       "center": [
         0.1708,
-        -0.3259,
-        0.5641
+        -0.3306,
+        0.5634
       ],
       "triangles": 1434
     },
@@ -393,9 +393,9 @@
       "module": "dentition",
       "sourceName": "Upper first premolar.l",
       "center": [
-        0.2006,
-        -0.3242,
-        0.4884
+        0.2007,
+        -0.3308,
+        0.4881
       ],
       "triangles": 1651
     },
@@ -403,9 +403,9 @@
       "module": "dentition",
       "sourceName": "Upper second premolar.l",
       "center": [
-        0.2308,
-        -0.3266,
-        0.4285
+        0.2305,
+        -0.3302,
+        0.4284
       ],
       "triangles": 1511
     },
@@ -414,7 +414,7 @@
       "sourceName": "Upper first molar tooth.l",
       "center": [
         0.2416,
-        -0.3131,
+        -0.3164,
         0.3414
       ],
       "triangles": 2168
@@ -424,8 +424,8 @@
       "sourceName": "Upper second molar tooth.l",
       "center": [
         0.2368,
-        -0.2875,
-        0.2568
+        -0.2913,
+        0.2561
       ],
       "triangles": 1843
     },
@@ -433,9 +433,9 @@
       "module": "dentition",
       "sourceName": "Lower medial incisor.l",
       "center": [
-        0.0322,
-        -0.5995,
-        0.5461
+        0.0312,
+        -0.5935,
+        0.55
       ],
       "triangles": 984
     },
@@ -443,9 +443,9 @@
       "module": "dentition",
       "sourceName": "Lower lateral incisor.l",
       "center": [
-        0.0806,
-        -0.5984,
-        0.5457
+        0.0763,
+        -0.5936,
+        0.5482
       ],
       "triangles": 1033
     },
@@ -453,9 +453,9 @@
       "module": "dentition",
       "sourceName": "Lower canine.l",
       "center": [
-        0.1285,
-        -0.6026,
-        0.5131
+        0.128,
+        -0.6005,
+        0.5143
       ],
       "triangles": 1276
     },
@@ -463,9 +463,9 @@
       "module": "dentition",
       "sourceName": "Lower first premolar.l",
       "center": [
-        0.1687,
-        -0.5753,
-        0.4586
+        0.1686,
+        -0.5725,
+        0.4592
       ],
       "triangles": 1207
     },
@@ -473,9 +473,9 @@
       "module": "dentition",
       "sourceName": "Lower second premolar.l",
       "center": [
-        0.1993,
-        -0.566,
-        0.3956
+        0.1995,
+        -0.5628,
+        0.396
       ],
       "triangles": 1180
     },
@@ -483,19 +483,19 @@
       "module": "dentition",
       "sourceName": "Lower first molar tooth.l",
       "center": [
-        0.228,
-        -0.5195,
-        0.3229
+        0.2281,
+        -0.5196,
+        0.3222
       ],
-      "triangles": 4226
+      "triangles": 4475
     },
     "tooth_37": {
       "module": "dentition",
       "sourceName": "Lower second molar tooth.l",
       "center": [
         0.2623,
-        -0.4728,
-        0.207
+        -0.4744,
+        0.2066
       ],
       "triangles": 1655
     },
@@ -503,9 +503,9 @@
       "module": "dentition",
       "sourceName": "Lower medial incisor.r",
       "center": [
-        -0.0322,
-        -0.5995,
-        0.5461
+        -0.0312,
+        -0.5935,
+        0.55
       ],
       "triangles": 984
     },
@@ -513,9 +513,9 @@
       "module": "dentition",
       "sourceName": "Lower lateral incisor.r",
       "center": [
-        -0.0806,
-        -0.5984,
-        0.5457
+        -0.0763,
+        -0.5936,
+        0.5482
       ],
       "triangles": 1033
     },
@@ -523,9 +523,9 @@
       "module": "dentition",
       "sourceName": "Lower canine.r",
       "center": [
-        -0.1285,
-        -0.6026,
-        0.5131
+        -0.128,
+        -0.6005,
+        0.5143
       ],
       "triangles": 1276
     },
@@ -533,9 +533,9 @@
       "module": "dentition",
       "sourceName": "Lower first premolar.r",
       "center": [
-        -0.1687,
-        -0.5753,
-        0.4586
+        -0.1686,
+        -0.5725,
+        0.4592
       ],
       "triangles": 1207
     },
@@ -543,9 +543,9 @@
       "module": "dentition",
       "sourceName": "Lower second premolar.r",
       "center": [
-        -0.1993,
-        -0.566,
-        0.3956
+        -0.1995,
+        -0.5628,
+        0.396
       ],
       "triangles": 1180
     },
@@ -553,19 +553,19 @@
       "module": "dentition",
       "sourceName": "Lower first molar tooth.r",
       "center": [
-        -0.228,
-        -0.5195,
-        0.3229
+        -0.2281,
+        -0.5196,
+        0.3222
       ],
-      "triangles": 4226
+      "triangles": 4475
     },
     "tooth_47": {
       "module": "dentition",
       "sourceName": "Lower second molar tooth.r",
       "center": [
         -0.2623,
-        -0.4728,
-        0.207
+        -0.4744,
+        0.2066
       ],
       "triangles": 1655
     },
@@ -593,9 +593,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        -0.2324,
-        -0.2639,
-        0.179
+        -0.2326,
+        -0.268,
+        0.1818
       ],
       "triangles": 1843
     },
@@ -603,9 +603,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        0.2324,
-        -0.2639,
-        0.179
+        0.2326,
+        -0.268,
+        0.1818
       ],
       "triangles": 1843
     },
@@ -613,9 +613,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        0.2938,
-        -0.4299,
-        0.1003
+        0.2924,
+        -0.4328,
+        0.1046
       ],
       "triangles": 1655
     },
@@ -623,9 +623,9 @@
       "module": "dentition",
       "sourceName": "Anatomically anchored from Z-Anatomy landmarks",
       "center": [
-        -0.2938,
-        -0.4299,
-        0.1003
+        -0.2924,
+        -0.4328,
+        0.1046
       ],
       "triangles": 1655
     },

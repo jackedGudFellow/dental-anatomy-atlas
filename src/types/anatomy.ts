@@ -54,6 +54,15 @@ export interface AnatomicalStructure {
     innervation: string;
     bloodSupply: string;
     isMandibular: boolean;
+    dimensionsMm: {
+      crownLength: number;
+      rootLength: number;
+      overallLength: number;
+      mesiodistalCrown: number;
+      mesiodistalCervix: number;
+      faciolingualCrown: number;
+      faciolingualCervix: number;
+    };
   };
   nerveMeta?: {
     cranialNerve: string;

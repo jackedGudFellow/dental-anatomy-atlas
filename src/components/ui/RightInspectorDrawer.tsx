@@ -11,6 +11,7 @@ import {
   Box,
   Droplets,
   HeartPulse,
+  Ruler,
 } from "lucide-react";
 import { useAtlasStore } from "@/store/atlasStore";
 import {
@@ -49,19 +50,26 @@ export function RightInspectorDrawer() {
       : [];
 
   return (
-    <aside className="absolute bottom-0 right-0 top-0 z-20 flex h-full w-80 shrink-0 flex-col border-l border-slate-800/80 bg-[#090e18]/94 backdrop-blur-xl md:relative xl:w-96">
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Clinical Anatomy Inspector
-        </h2>
-        <button
-          type="button"
-          onClick={() => setRightPanelOpen(false)}
-          className="rounded px-1.5 py-0.5 text-[10px] text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
-        >
-          Close
-        </button>
-      </div>
+    <>
+      {/* Mobile tap-to-dismiss backdrop */}
+      <div
+        className="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px] md:hidden"
+        onClick={() => setRightPanelOpen(false)}
+      />
+
+      <aside className="fixed inset-x-0 bottom-0 z-40 flex max-h-[82dvh] w-full shrink-0 flex-col rounded-t-3xl border-t border-slate-700/80 bg-[#090e18]/98 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl md:relative md:inset-auto md:z-20 md:h-full md:max-h-none md:w-80 md:rounded-none md:border-l md:border-t-0 md:border-slate-800/80 md:bg-[#090e18]/94 md:pb-0 xl:w-96">
+        <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3">
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Clinical Anatomy Inspector
+          </h2>
+          <button
+            type="button"
+            onClick={() => setRightPanelOpen(false)}
+            className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-sky-300 xl:hidden"
+          >
+            Done
+          </button>
+        </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {landmark ? (
@@ -191,52 +199,117 @@ export function RightInspectorDrawer() {
               {structure.summary}
             </p>
 
-            {/* Tooth Specific Table */}
+            {/* Tooth Specific Table + Wheeler's Exact Millimeter Morphometrics */}
             {structure.toothMeta && (
-              <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs">
-                <div className="grid grid-cols-3 gap-1.5 text-center">
-                  <div className="rounded-lg bg-slate-950/80 p-1.5">
-                    <div className="text-[10px] text-slate-400">FDI</div>
-                    <div className="font-mono font-bold text-sky-300">
-                      {structure.toothMeta.fdi}
+              <>
+                <div className="space-y-2.5 rounded-xl border border-emerald-500/30 bg-slate-900/80 p-3 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300">
+                      <Ruler className="h-3.5 w-3.5" />
+                      Wheeler&apos;s Exact Dimensions (mm)
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-slate-100">
+                      {structure.toothMeta.dimensionsMm.overallLength.toFixed(1)} mm total
+                    </span>
+                  </div>
+
+                  {/* Proportional Crown-to-Root Visual Ratio Bar */}
+                  <div>
+                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div
+                        className="bg-sky-400"
+                        style={{
+                          width: `${
+                            (structure.toothMeta.dimensionsMm.crownLength /
+                              structure.toothMeta.dimensionsMm.overallLength) *
+                            100
+                          }%`,
+                        }}
+                      />
+                      <div className="flex-1 bg-amber-400/80" />
+                    </div>
+                    <div className="mt-1 flex justify-between text-[10px] font-mono">
+                      <span className="text-sky-300">
+                        Crown: {structure.toothMeta.dimensionsMm.crownLength.toFixed(1)} mm
+                      </span>
+                      <span className="text-amber-300">
+                        Root: {structure.toothMeta.dimensionsMm.rootLength.toFixed(1)} mm
+                      </span>
                     </div>
                   </div>
-                  <div className="rounded-lg bg-slate-950/80 p-1.5">
-                    <div className="text-[10px] text-slate-400">Universal</div>
-                    <div className="font-mono font-bold text-sky-300">
-                      #{structure.toothMeta.universal}
+
+                  <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                    <div className="rounded-lg bg-slate-950/80 p-2">
+                      <div className="text-[10px] text-slate-400">Mesiodistal (MD)</div>
+                      <div className="mt-0.5 font-mono font-bold text-slate-100">
+                        {structure.toothMeta.dimensionsMm.mesiodistalCrown.toFixed(1)} mm{" "}
+                        <span className="text-[10px] font-normal text-slate-400">
+                          (cervix {structure.toothMeta.dimensionsMm.mesiodistalCervix.toFixed(1)})
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="rounded-lg bg-slate-950/80 p-1.5">
-                    <div className="text-[10px] text-slate-400">Palmer</div>
-                    <div className="font-mono font-bold text-sky-300">
-                      {structure.toothMeta.palmer}
+                    <div className="rounded-lg bg-slate-950/80 p-2">
+                      <div className="text-[10px] text-slate-400">
+                        {structure.toothMeta.toothClass === "incisor" ||
+                        structure.toothMeta.toothClass === "canine"
+                          ? "Labiolingual (LL)"
+                          : "Buccolingual (BL)"}
+                      </div>
+                      <div className="mt-0.5 font-mono font-bold text-slate-100">
+                        {structure.toothMeta.dimensionsMm.faciolingualCrown.toFixed(1)} mm{" "}
+                        <span className="text-[10px] font-normal text-slate-400">
+                          (cervix {structure.toothMeta.dimensionsMm.faciolingualCervix.toFixed(1)})
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div className="space-y-1.5 pt-1 text-[11px]">
-                  <p>
-                    <strong className="text-slate-400">Roots ({structure.toothMeta.roots}):</strong>{" "}
-                    <span className="text-slate-200">{structure.toothMeta.rootDescription}</span>
-                  </p>
-                  <p>
-                    <strong className="text-slate-400">Root Canals:</strong>{" "}
-                    <span className="text-slate-200">{structure.toothMeta.canals}</span>
-                  </p>
-                  <p>
-                    <strong className="text-slate-400">Eruption:</strong>{" "}
-                    <span className="text-slate-200">{structure.toothMeta.eruptionYears}</span>
-                  </p>
-                  <p>
-                    <strong className="text-slate-400">Innervation:</strong>{" "}
-                    <span className="text-amber-200">{structure.toothMeta.innervation}</span>
-                  </p>
-                  <p>
-                    <strong className="text-slate-400">Blood Supply:</strong>{" "}
-                    <span className="text-rose-200">{structure.toothMeta.bloodSupply}</span>
-                  </p>
+
+                <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs">
+                  <div className="grid grid-cols-3 gap-1.5 text-center">
+                    <div className="rounded-lg bg-slate-950/80 p-1.5">
+                      <div className="text-[10px] text-slate-400">FDI</div>
+                      <div className="font-mono font-bold text-sky-300">
+                        {structure.toothMeta.fdi}
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-slate-950/80 p-1.5">
+                      <div className="text-[10px] text-slate-400">Universal</div>
+                      <div className="font-mono font-bold text-sky-300">
+                        #{structure.toothMeta.universal}
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-slate-950/80 p-1.5">
+                      <div className="text-[10px] text-slate-400">Palmer</div>
+                      <div className="font-mono font-bold text-sky-300">
+                        {structure.toothMeta.palmer}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-1.5 pt-1 text-[11px]">
+                    <p>
+                      <strong className="text-slate-400">Roots ({structure.toothMeta.roots}):</strong>{" "}
+                      <span className="text-slate-200">{structure.toothMeta.rootDescription}</span>
+                    </p>
+                    <p>
+                      <strong className="text-slate-400">Root Canals:</strong>{" "}
+                      <span className="text-slate-200">{structure.toothMeta.canals}</span>
+                    </p>
+                    <p>
+                      <strong className="text-slate-400">Eruption:</strong>{" "}
+                      <span className="text-slate-200">{structure.toothMeta.eruptionYears}</span>
+                    </p>
+                    <p>
+                      <strong className="text-slate-400">Innervation:</strong>{" "}
+                      <span className="text-amber-200">{structure.toothMeta.innervation}</span>
+                    </p>
+                    <p>
+                      <strong className="text-slate-400">Blood Supply:</strong>{" "}
+                      <span className="text-rose-200">{structure.toothMeta.bloodSupply}</span>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </>
             )}
 
             {/* Nerve Table */}
@@ -408,6 +481,7 @@ export function RightInspectorDrawer() {
           </button>
         )}
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

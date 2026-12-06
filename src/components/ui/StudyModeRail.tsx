@@ -65,7 +65,7 @@ export function StudyModeRail() {
   if (odontogramOpen || toothStudioId) return null;
 
   return (
-    <div className="pointer-events-auto absolute left-1/2 top-3 z-20 flex max-w-[94%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-slate-700/70 bg-slate-950/88 p-1 shadow-2xl backdrop-blur-xl">
+    <div className="no-scrollbar pointer-events-auto absolute left-1/2 top-2.5 z-20 flex max-w-[95%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-slate-700/70 bg-slate-950/88 p-1 shadow-2xl backdrop-blur-xl">
       {MODES.map(({ id, label, icon: Icon, activeClass }) => {
         const active = studyMode === id;
         return (

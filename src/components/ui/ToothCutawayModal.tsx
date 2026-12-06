@@ -52,8 +52,8 @@ export function ToothCutawayModal() {
     : "M 146 96 Q 160 80 174 96 C 178 136 172 178 163 330 L 157 330 C 148 178 142 136 146 96 Z";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md">
-      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b111c] shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/80 p-0 backdrop-blur-md sm:items-center sm:p-4">
+      <div className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-slate-700/80 bg-[#0b111c] pb-[env(safe-area-inset-bottom)] shadow-2xl sm:rounded-2xl sm:pb-0">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
           <div>
@@ -267,8 +267,18 @@ export function ToothCutawayModal() {
             </div>
 
             <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3 text-[11px] text-slate-300">
-              <strong className="text-slate-100">Tooth Root & Canal Summary:</strong>{" "}
-              {tooth.toothMeta.rootDescription} · {tooth.toothMeta.canals}
+              <div>
+                <strong className="text-emerald-300">Wheeler&apos;s Specs:</strong>{" "}
+                Crown {tooth.toothMeta.dimensionsMm.crownLength} mm · Root{" "}
+                {tooth.toothMeta.dimensionsMm.rootLength} mm · Overall{" "}
+                {tooth.toothMeta.dimensionsMm.overallLength} mm · MD{" "}
+                {tooth.toothMeta.dimensionsMm.mesiodistalCrown} mm · FL{" "}
+                {tooth.toothMeta.dimensionsMm.faciolingualCrown} mm
+              </div>
+              <div className="mt-1">
+                <strong className="text-slate-100">Root & Canal Summary:</strong>{" "}
+                {tooth.toothMeta.rootDescription} · {tooth.toothMeta.canals}
+              </div>
             </div>
           </div>
         </div>

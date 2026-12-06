@@ -1,5 +1,15 @@
 import type { AnatomicalStructure } from "@/types/anatomy";
 
+interface ToothDimensionsSpec {
+  crownLength: number;
+  rootLength: number;
+  overallLength: number;
+  mesiodistalCrown: number;
+  mesiodistalCervix: number;
+  faciolingualCrown: number;
+  faciolingualCervix: number;
+}
+
 interface ToothSpec {
   pos: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   name: string;
@@ -13,6 +23,7 @@ interface ToothSpec {
   maxBlood: string;
   maxSummary: string;
   maxPearl: string;
+  maxDims: ToothDimensionsSpec;
   mandRoots: number;
   mandRootDesc: string;
   mandCanals: string;
@@ -21,6 +32,7 @@ interface ToothSpec {
   mandBlood: string;
   mandSummary: string;
   mandPearl: string;
+  mandDims: ToothDimensionsSpec;
 }
 
 const TOOTH_SPECS: ToothSpec[] = [
@@ -37,6 +49,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Anterior superior alveolar artery (branch of infraorbital artery)",
     maxSummary: "Widest anterior tooth mesiodistally with a sharp incisal edge, prominent cingulum, and lingual fossa bordered by marginal ridges.",
     maxPearl: "Most frequently traumatized tooth in the permanent dentition; pulp horns extend close to the mesial and distal incisal angles.",
+    maxDims: { crownLength: 10.5, rootLength: 13.0, overallLength: 23.5, mesiodistalCrown: 8.5, mesiodistalCervix: 7.0, faciolingualCrown: 7.0, faciolingualCervix: 6.0 },
     mandRoots: 1,
     mandRootDesc: "1 narrow, mesiodistally flattened root with proximal root concavities",
     mandCanals: "1 canal (~60–70%) or 2 canals (labial/lingual ~30–40%)",
@@ -45,6 +58,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Incisive branch of inferior alveolar artery",
     mandSummary: "Smallest and most bilaterally symmetrical tooth in the human dentition.",
     mandPearl: "Frequently missed second (lingual) canal during endodontic access; lingual access must be extended slightly toward the cingulum.",
+    mandDims: { crownLength: 9.0, rootLength: 12.5, overallLength: 21.5, mesiodistalCrown: 5.0, mesiodistalCervix: 3.5, faciolingualCrown: 6.0, faciolingualCervix: 5.3 },
   },
   {
     pos: 2,
@@ -59,6 +73,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Anterior superior alveolar artery",
     maxSummary: "Smaller and more rounded than the maxillary central incisor with a deeper lingual fossa and frequent palatogingival developmental groove.",
     maxPearl: "Most common permanent tooth (after 3rd molars) to show developmental variation—peg lateral, dens invaginatus (dens in dente), or congenital absence.",
+    maxDims: { crownLength: 9.0, rootLength: 13.0, overallLength: 22.0, mesiodistalCrown: 6.5, mesiodistalCervix: 5.0, faciolingualCrown: 6.0, faciolingualCervix: 5.0 },
     mandRoots: 1,
     mandRootDesc: "1 slender, mesiodistally flattened root slightly longer than the central incisor",
     mandCanals: "1 canal (~60%) or 2 canals (~40%)",
@@ -67,6 +82,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Incisive branch of inferior alveolar artery",
     mandSummary: "Slightly larger than the mandibular central incisor with its incisal edge twisted distolingually to follow the mandibular arch curve.",
     mandPearl: "Distal rotation of the crown on the root base distinguishes it from the symmetrical mandibular central incisor.",
+    mandDims: { crownLength: 9.5, rootLength: 14.0, overallLength: 23.5, mesiodistalCrown: 5.5, mesiodistalCervix: 4.0, faciolingualCrown: 6.5, faciolingualCervix: 5.8 },
   },
   {
     pos: 3,
@@ -81,6 +97,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Anterior superior alveolar artery",
     maxSummary: "Cornerstone of the maxillary arch featuring a single pointed cusp, pronounced labial ridge, and the longest root in the mouth.",
     maxPearl: "Second most commonly impacted tooth (after 3rd molars) due to its long, late eruption path from high near the orbital floor.",
+    maxDims: { crownLength: 10.0, rootLength: 17.0, overallLength: 27.0, mesiodistalCrown: 7.5, mesiodistalCervix: 5.5, faciolingualCrown: 8.0, faciolingualCervix: 7.0 },
     mandRoots: 1,
     mandRootDesc: "1 long, oval root (occasionally bifurcated into labial and lingual roots in ~5–10%)",
     mandCanals: "1 canal (~85%) or 2 canals (~15%)",
@@ -89,6 +106,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Incisive branch of inferior alveolar artery",
     mandSummary: "Narrower mesiodistally than the maxillary canine with a straight mesial outline and less prominent lingual anatomy.",
     mandPearl: "Most likely anterior tooth to present with a bifurcated (labial + lingual) root on radiographs.",
+    mandDims: { crownLength: 11.0, rootLength: 15.5, overallLength: 26.5, mesiodistalCrown: 7.0, mesiodistalCervix: 5.5, faciolingualCrown: 7.5, faciolingualCervix: 6.5 },
   },
   {
     pos: 4,
@@ -103,6 +121,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Middle / posterior superior alveolar arteries",
     maxSummary: "Bicuspid tooth with a sharp buccal cusp, shorter palatal cusp offset mesially, and a distinct mesial marginal developmental groove.",
     maxPearl: "The mesial root concavity (canine fossa) makes subgingival plaque control and matrix-band adaptation clinically challenging.",
+    maxDims: { crownLength: 8.5, rootLength: 14.0, overallLength: 22.5, mesiodistalCrown: 7.0, mesiodistalCervix: 5.0, faciolingualCrown: 9.0, faciolingualCervix: 8.0 },
     mandRoots: 1,
     mandRootDesc: "1 conical root with mesiolingual developmental groove",
     mandCanals: "1 canal (~75%) or 2 canals (~25%)",
@@ -111,6 +130,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Inferior alveolar artery",
     mandSummary: "Features a dominant functional buccal cusp and a small, non-functional lingual cusp, with a prominent transverse ridge and mesiolingual developmental groove.",
     mandPearl: "Its crown tilts lingually over the root base (~30°), so endodontic bur alignment must be tilted lingually to avoid buccal perforation.",
+    mandDims: { crownLength: 8.0, rootLength: 14.0, overallLength: 22.0, mesiodistalCrown: 7.0, mesiodistalCervix: 5.0, faciolingualCrown: 7.5, faciolingualCervix: 6.5 },
   },
   {
     pos: 5,
@@ -125,6 +145,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Middle / posterior superior alveolar arteries",
     maxSummary: "More symmetrical and rounded than the 1st premolar, with buccal and palatal cusps of nearly equal height and a short central groove.",
     maxPearl: "Root apex frequently lies immediately adjacent to or projecting into the floor of the maxillary sinus.",
+    maxDims: { crownLength: 8.5, rootLength: 14.0, overallLength: 22.5, mesiodistalCrown: 7.0, mesiodistalCervix: 5.0, faciolingualCrown: 9.0, faciolingualCervix: 8.0 },
     mandRoots: 1,
     mandRootDesc: "1 stout conical root positioned directly superior to the mental foramen",
     mandCanals: "1 canal (~90%)",
@@ -133,6 +154,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Inferior alveolar artery",
     mandSummary: "Typically presents with 3 cusps (1 buccal, 2 lingual — Y-shaped groove pattern) or 2 cusps (H/U pattern).",
     mandPearl: "The mental foramen most commonly lies directly apical to the mandibular second premolar—critical during surgical flaps, implants, and mental nerve blocks.",
+    mandDims: { crownLength: 8.0, rootLength: 14.5, overallLength: 22.5, mesiodistalCrown: 7.0, mesiodistalCervix: 5.0, faciolingualCrown: 8.0, faciolingualCervix: 7.0 },
   },
   {
     pos: 6,
@@ -147,6 +169,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Posterior superior alveolar artery",
     maxSummary: "Largest maxillary tooth; rhomboidal occlusal table with 4 major cusps, an oblique ridge (ML to DB), and the fifth cusp of Carabelli on the mesiopalatal surface.",
     maxPearl: "Classic INBDE fact: A PSA block alone may fail to fully numb the mesiobuccal root (~28% of cases) because the MSA nerve innervates the MB root!",
+    maxDims: { crownLength: 7.5, rootLength: 13.0, overallLength: 20.5, mesiodistalCrown: 10.0, mesiodistalCervix: 8.0, faciolingualCrown: 11.0, faciolingualCervix: 10.0 },
     mandRoots: 2,
     mandRootDesc: "2 bifurcated roots: broad Mesial root and conical Distal root",
     mandCanals: "3 canals (MB, ML, Distal) or 4 canals (~35% have 2 distal canals)",
@@ -155,6 +178,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Inferior alveolar artery",
     mandSummary: "Largest mandibular tooth; pentagonal occlusal outline with 5 cusps (3 buccal: MB, DB, Distal; 2 lingual: ML, DL).",
     mandPearl: "Keystone of Angle's classification of occlusion—the mesiobuccal cusp of the maxillary 1st molar occludes in the mesiobuccal groove of the mandibular 1st molar (Class I).",
+    mandDims: { crownLength: 7.5, rootLength: 14.0, overallLength: 21.5, mesiodistalCrown: 11.0, mesiodistalCervix: 9.0, faciolingualCrown: 10.5, faciolingualCervix: 9.5 },
   },
   {
     pos: 7,
@@ -169,6 +193,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Posterior superior alveolar artery",
     maxSummary: "Smaller than the maxillary 1st molar with a reduced or absent distopalatal cusp (heart-shaped occlusal outline) and no cusp of Carabelli.",
     maxPearl: "The maxillary 2nd molar buccal mucosa lies directly opposite the opening of Stensen's duct (parotid duct).",
+    maxDims: { crownLength: 7.0, rootLength: 11.0, overallLength: 18.0, mesiodistalCrown: 9.0, mesiodistalCervix: 7.0, faciolingualCrown: 11.0, faciolingualCervix: 10.0 },
     mandRoots: 2,
     mandRootDesc: "2 bifurcated roots (Mesial & Distal), closer together and distally inclined",
     mandCanals: "3 canals (MB, ML, D); occasionally C-shaped canal configuration",
@@ -177,6 +202,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Inferior alveolar artery",
     mandSummary: "Rectangular occlusal outline with 4 symmetric cusps (MB, DB, ML, DL) separated by a crisp cruciform (+) groove pattern.",
     mandPearl: "Highest incidence of C-shaped root canal anatomy in the human dentition; roots lie close to the inferior alveolar canal.",
+    mandDims: { crownLength: 7.0, rootLength: 12.5, overallLength: 19.5, mesiodistalCrown: 10.5, mesiodistalCervix: 8.0, faciolingualCrown: 10.0, faciolingualCervix: 9.0 },
   },
   {
     pos: 8,
@@ -191,6 +217,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     maxBlood: "Posterior superior alveolar artery",
     maxSummary: "Most posterior maxillary tooth seated near the maxillary tuberosity; typically heart-shaped with 3 cusps and highly variable root fusion.",
     maxPearl: "Aggressive elevation during extraction risks fracturing the maxillary tuberosity or displacing the tooth into the maxillary sinus or infratemporal fossa.",
+    maxDims: { crownLength: 6.5, rootLength: 11.0, overallLength: 17.5, mesiodistalCrown: 8.5, mesiodistalCervix: 6.5, faciolingualCrown: 10.0, faciolingualCervix: 9.0 },
     mandRoots: 2,
     mandRootDesc: "2 short, often fused or severely curved roots near the mandibular canal",
     mandCanals: "2–3 variable canals",
@@ -199,6 +226,7 @@ const TOOTH_SPECS: ToothSpec[] = [
     mandBlood: "Inferior alveolar artery",
     mandSummary: "Most posterior mandibular tooth seated anterior to the retromolar pad; highly variable 4- or 5-cusp crown.",
     mandPearl: "Most commonly impacted tooth in humans. Extraction carries risk of injury to the Inferior Alveolar Nerve (inferiorly) and Lingual Nerve (running immediately along the thin lingual plate).",
+    mandDims: { crownLength: 7.0, rootLength: 11.0, overallLength: 18.0, mesiodistalCrown: 10.0, mesiodistalCervix: 7.5, faciolingualCrown: 9.5, faciolingualCervix: 8.5 },
   },
 ];
 
@@ -265,6 +293,7 @@ export const DENTITION_STRUCTURES: AnatomicalStructure[] = [
           innervation: isMax ? spec.maxInnervation : spec.mandInnervation,
           bloodSupply: isMax ? spec.maxBlood : spec.mandBlood,
           isMandibular: !isMax,
+          dimensionsMm: isMax ? spec.maxDims : spec.mandDims,
         },
       };
     })

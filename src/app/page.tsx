@@ -8,6 +8,7 @@ import { RightInspectorDrawer } from "@/components/ui/RightInspectorDrawer";
 import { StudyModeRail } from "@/components/ui/StudyModeRail";
 import { CameraPresetBar } from "@/components/ui/CameraPresetBar";
 import { OdontogramBar } from "@/components/ui/OdontogramBar";
+import { MobileSelectionBar } from "@/components/ui/MobileSelectionBar";
 import { ToothCutawayModal } from "@/components/ui/ToothCutawayModal";
 import { CreditsModal } from "@/components/ui/CreditsModal";
 
@@ -28,7 +29,7 @@ const AtlasCanvas = dynamic(
 
 export default function HomePage() {
   return (
-    <div className="flex h-screen w-screen flex-col overflow-hidden bg-[#070b12] text-slate-100">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[#070b12] text-slate-100">
       <TopBar />
 
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -38,6 +39,7 @@ export default function HomePage() {
           <AtlasCanvas />
           <StudyModeRail />
           <OdontogramBar />
+          <MobileSelectionBar />
           <CameraPresetBar />
         </main>
 
